@@ -1,0 +1,196 @@
+(() => {
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- boot / gate ---------- */
+const boot = $('#boot'), enter = $('#enter'), gate = $('#gate');
+const lines = [
+  ['$ ssh guest@roh4n.dev', ''],
+  ['[ .. ] establishing secure connection', 'dim'],
+  ['[ ok ] handshake complete', 'ok'],
+  ['[ ok ] loading modules: userbots, music, ai', 'ok'],
+  ['[ !! ] firewall bypassed (just kidding)', 'dim'],
+  ['[ ok ] identity: ROH4N / Apex Network', 'ok'],
+  ['', ''],
+  ['ACCESS GRANTED', 'ok'],
+];
+let li = 0;
+function bootLine() {
+  if (li >= lines.length) { enter.classList.add('show'); return; }
+  const [t, c] = lines[li++];
+  const d = document.createElement('div');
+  if (c) d.className = c;
+  boot.appendChild(d);
+  let i = 0;
+  const iv = setInterval(() => {
+    d.textContent = t.slice(0, ++i);
+    if (i >= t.length) { clearInterval(iv); setTimeout(bootLine, reduce ? 0 : 160); }
+  }, reduce ? 0 : 14);
+  if (!t) { clearInterval(iv); setTimeout(bootLine, 80); }
+}
+bootLine();
+
+const bgm = $('#bgm'), snd = $('#snd');
+let playing = false;
+function setSnd() { snd.innerHTML = `<i class="fa-solid ${playing ? 'fa-volume-high' : 'fa-volume-xmark'}"></i>`; }
+function play() { bgm.volume = .5; bgm.play().then(() => { playing = true; setSnd(); }).catch(() => { playing = false; setSnd(); }); }
+snd.onclick = () => { if (playing) { bgm.pause(); playing = false; setSnd(); } else play(); };
+
+function openSite() {
+  gate.classList.add('out');
+  setTimeout(() => gate.remove(), 750);
+  play();
+  typeRole();
+}
+enter.onclick = openSite;
+addEventListener('keydown', e => { if (e.key === 'Enter' && document.body.contains(gate) && enter.classList.contains('show') && document.activeElement !== $('#cmd')) openSite(); });
+
+/* ---------- role typer ---------- */
+const roles = ['Telegram Bot Developer', 'Userbot Architect', 'Music App Builder', 'Full-stack Tinkerer', 'AI Builder', 'Apex Network Founder'];
+let ri = 0, ci = 0, del = false, started = false;
+function typeRole() {
+  if (started) return; started = true;
+  const el = $('#role');
+  (function tick() {
+    const w = roles[ri];
+    el.textContent = w.slice(0, ci);
+    if (!del && ci < w.length) { ci++; setTimeout(tick, 70); }
+    else if (!del) { del = true; setTimeout(tick, 1600); }
+    else if (ci > 0) { ci--; setTimeout(tick, 35); }
+    else { del = false; ri = (ri + 1) % roles.length; setTimeout(tick, 300); }
+  })();
+}
+
+/* ---------- background: falling lines + constellation (red) ---------- */
+const vl = $('#vlines');
+for (let i = 0; i < 26; i++) {
+  const s = document.createElement('span');
+  s.style.left = Math.random() * 100 + 'vw';
+  s.style.animationDuration = (Math.random() * 3 + 2.5) + 's';
+  s.style.animationDelay = (-Math.random() * 6) + 's';
+  s.style.opacity = Math.random() * .4 + .08;
+  vl.appendChild(s);
+}
+const cv = $('#bg'), cx = cv.getContext('2d');
+let W, H, pts = [];
+const mouse = { x: -999, y: -999 };
+function size() {
+  W = cv.width = innerWidth; H = cv.height = innerHeight;
+  const n = Math.min(90, Math.floor(W * H / 16000));
+  pts = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .4, vy: (Math.random() - .5) * .4, r: Math.random() * 1.4 + .5 }));
+}
+addEventListener('resize', size); size();
+addEventListener('pointermove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+function frame() {
+  cx.clearRect(0, 0, W, H);
+  for (const p of pts) {
+    p.x += p.vx; p.y += p.vy;
+    if (p.x < 0) p.x = W; else if (p.x > W) p.x = 0;
+    if (p.y < 0) p.y = H; else if (p.y > H) p.y = 0;
+    cx.fillStyle = 'rgba(255,50,65,.7)';
+    cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 6.283); cx.fill();
+  }
+  for (let a = 0; a < pts.length; a++) {
+    for (let b = a + 1; b < pts.length; b++) {
+      const dx = pts[a].x - pts[b].x, dy = pts[a].y - pts[b].y, d = Math.hypot(dx, dy);
+      if (d < 140) { cx.strokeStyle = `rgba(255,30,45,${.22 * (1 - d / 140)})`; cx.lineWidth = .6; cx.beginPath(); cx.moveTo(pts[a].x, pts[a].y); cx.lineTo(pts[b].x, pts[b].y); cx.stroke(); }
+    }
+    const dm = Math.hypot(pts[a].x - mouse.x, pts[a].y - mouse.y);
+    if (dm < 170) { cx.strokeStyle = `rgba(255,70,80,${.5 * (1 - dm / 170)})`; cx.beginPath(); cx.moveTo(pts[a].x, pts[a].y); cx.lineTo(mouse.x, mouse.y); cx.stroke(); }
+  }
+  if (!reduce) requestAnimationFrame(frame);
+}
+frame();
+
+/* ---------- cursor ---------- */
+if (matchMedia('(pointer:fine)').matches) {
+  document.body.classList.add('cur');
+  const d = $('#cd'), o = $('#co');
+  addEventListener('pointermove', e => {
+    d.style.left = e.clientX + 'px'; d.style.top = e.clientY + 'px';
+    o.animate({ left: e.clientX + 'px', top: e.clientY + 'px' }, { duration: 350, fill: 'forwards' });
+  });
+  document.addEventListener('pointerover', e => {
+    const big = e.target.closest('a,button,input,.card');
+    o.style.width = o.style.height = big ? '54px' : '34px';
+    o.style.background = big ? 'rgba(255,30,45,.08)' : 'transparent';
+  });
+}
+
+/* ---------- nav ---------- */
+$('#burger').onclick = () => $('#nav').classList.toggle('open');
+$$('#nav a').forEach(a => a.onclick = () => $('#nav').classList.remove('open'));
+
+/* ---------- reveal, counters, meters ---------- */
+function count(el) {
+  const n = +el.dataset.n, s = el.dataset.s || '';
+  const t0 = performance.now(), D = 1400;
+  (function step(t) {
+    const k = Math.min(1, (t - t0) / D);
+    el.textContent = Math.round(n * (1 - Math.pow(1 - k, 3))) + (k === 1 ? s : '');
+    if (k < 1) requestAnimationFrame(step);
+  })(t0);
+}
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add('in');
+  $$('[data-n]', e.target).forEach(count);
+  $$('.meter i', e.target).forEach(i => i.style.width = i.dataset.w + '%');
+  io.unobserve(e.target);
+}), { threshold: .12 });
+$$('.reveal').forEach(el => io.observe(el));
+
+/* ---------- project filters + card glow ---------- */
+$$('.chip').forEach(c => c.onclick = () => {
+  $$('.chip').forEach(x => x.classList.remove('on')); c.classList.add('on');
+  const f = c.dataset.f;
+  $$('.card').forEach(k => k.classList.toggle('hide', f !== 'all' && !k.dataset.c.split(' ').includes(f)));
+});
+$$('.card').forEach(k => k.addEventListener('pointermove', e => {
+  const r = k.getBoundingClientRect();
+  k.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+  k.style.setProperty('--my', (e.clientY - r.top) + 'px');
+}));
+
+/* ---------- interactive terminal ---------- */
+const out = $('#out'), inp = $('#cmd');
+const hist = []; let hp = 0;
+function print(html) { out.insertAdjacentHTML('beforeend', html + '\n'); out.scrollTop = out.scrollHeight; }
+const C = {
+  help: () => `<span class="c">commands</span>\n  whoami     who am i\n  projects   list everything I build\n  skills     my stack\n  contact    how to reach me\n  social     all links\n  date       current time\n  sudo hack  try it\n  clear      wipe the screen`,
+  whoami: () => `<span class="c">ROH4N</span> // coder · Telegram bot builder\nfounder of Apex Network, co-owner @IsolatedBytes\nlives in Python, ships on free tiers, never stops learning.`,
+  projects: () => `<span class="c">~/projects</span>\n  runak-userbot   telethon userbot, 60+ plugins\n  runak-bot       group management + games\n  runak-music     web music player, 50+ sources\n  elina / roxy / ruhi   music bots\n  sneha-ai        Hinglish Groq chatbot\n  stranger-chaos  anonymous chat bot\n  nexora-ai       my own AI assistant\n  runaksta        Instagram alternative\n  runakrc         Unity racing game\n<span class="m">scroll up to ./projects for the full cards</span>`,
+  skills: () => `<span class="c">stack</span>\n  python, telethon, pyrogram, aiogram\n  node, firebase, vercel, render\n  unity c#, three.js, github actions\n  llm apis (groq & more)`,
+  contact: () => `<span class="c">reach me</span>\n  telegram  <a href="https://t.me/Xz_roh4n" target="_blank">@Xz_roh4n</a> / <a href="https://t.me/rohon_x04" target="_blank">@rohon_x04</a>\n  channel   <a href="https://t.me/apex2network" target="_blank">Apex Network</a>`,
+  social: () => `  <a href="https://github.com/ezxrohon" target="_blank">github/ezxrohon</a>\n  <a href="https://github.com/rohon-x04" target="_blank">github/rohon-x04</a>\n  <a href="https://youtube.com/@rohon_zc" target="_blank">youtube/@rohon_zc</a>\n  <a href="https://www.instagram.com/rohon_x04_" target="_blank">instagram/@rohon_x04_</a>`,
+  date: () => new Date().toString(),
+  ls: () => 'runak-userbot  runak-bot  runak-music  nexora-ai  runaksta  runakrc  ...',
+  clear: () => { out.innerHTML = ''; return null; },
+};
+function hack() {
+  const steps = ['[*] scanning ports ........ done', '[*] injecting payload ..... done', '[*] bypassing firewall ... done', '[*] decrypting vault ..... done', '<span class="c">[+] ACCESS GRANTED</span>', '<span class="m">...relax. nothing was touched. this is a portfolio :)</span>'];
+  steps.forEach((s, i) => setTimeout(() => print(s), 420 * (i + 1)));
+  return null;
+}
+function run(raw) {
+  const q = raw.trim(); if (!q) return;
+  print(`<span class="c">guest@roh4n:~$</span> ${q.replace(/</g, '&lt;')}`);
+  hist.push(q); hp = hist.length;
+  const k = q.toLowerCase();
+  let r;
+  if (k === 'sudo hack' || k === 'hack') r = hack();
+  else if (k.startsWith('sudo')) r = 'guest is not in the sudoers file. This incident will be reported.';
+  else if (C[k]) r = C[k]();
+  else if (k === 'rm -rf /') r = 'nice try.';
+  else r = `command not found: ${q.replace(/</g, '&lt;')}  (type <span class="c">help</span>)`;
+  if (r) print(r);
+}
+print('<span class="c">ROH4N-OS v1.0</span>  type <span class="c">help</span> to begin.');
+inp.addEventListener('keydown', e => {
+  if (e.key === 'Enter') { run(inp.value); inp.value = ''; }
+  else if (e.key === 'ArrowUp') { if (hp > 0) inp.value = hist[--hp]; e.preventDefault(); }
+  else if (e.key === 'ArrowDown') { inp.value = hp < hist.length - 1 ? hist[++hp] : (hp = hist.length, ''); e.preventDefault(); }
+});
+$$('[data-run]').forEach(b => b.onclick = () => run(b.dataset.run));
+})();
