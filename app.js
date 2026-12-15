@@ -212,7 +212,7 @@ function el(tag, cls, txt) { const e = document.createElement(tag); if (cls) e.c
 function renderPanel() {
   const list = $('#pList'); list.textContent = '';
   BOTS.forEach(b => {
-    const row = el('div', 'prow ' + b.live);
+    const row = el('div', 'prow ' + b.live); row.style.setProperty('--rd', (BOTS.indexOf(b) * 0.07) + 's');
     row.appendChild(el('span', 'dot'));
     const n = el('div', 'pn'); n.appendChild(el('b', '', b.name));
     if (b.handle && /^https:\/\//.test(b.link || '')) { const a = el('a', '', b.handle); a.href = b.link; a.target = '_blank'; a.rel = 'noopener'; n.appendChild(a); }
@@ -220,6 +220,7 @@ function renderPanel() {
     row.appendChild(n);
     row.appendChild(el('span', 'pt', b.type || 'bot'));
     row.appendChild(el('span', 'pnote', b.note || ''));
+    if (b.live === 'online') { const ns = 'http://www.w3.org/2000/svg', sv = document.createElementNS(ns, 'svg'); sv.setAttribute('viewBox', '0 0 80 20'); sv.setAttribute('class', 'ecg'); const pl = document.createElementNS(ns, 'polyline'); pl.setAttribute('points', '0,10 15,10 20,10 24,2 29,18 34,10 50,10 54,6 58,10 80,10'); pl.style.animationDelay = (BOTS.indexOf(b) * -.3) + 's'; sv.appendChild(pl); row.appendChild(sv); }
     row.appendChild(el('span', 'pst', LBL[b.live] || LBL.offline));
     list.appendChild(row);
   });
@@ -253,5 +254,61 @@ $('#icCopy').onclick = async () => {
   try { await navigator.clipboard.writeText(txt); b.textContent = '✓ copied'; } catch { b.textContent = 'copy blocked'; }
   setTimeout(() => b.textContent = '⧉ copy card', 1800);
 };
+
+/* ---------- extra animation ---------- */
+// scroll progress + scrollspy
+const prog = $('#prog'), links = $$('#nav a'), secs = links.map(a => $(a.getAttribute('href')));
+function onScroll() {
+  const h = document.documentElement;
+  prog.style.width = (h.scrollTop / Math.max(1, h.scrollHeight - innerHeight) * 100) + '%';
+  let cur = 0; secs.forEach((sc, i) => { if (sc && sc.getBoundingClientRect().top < innerHeight * .4) cur = i; });
+  links.forEach((a, i) => a.classList.toggle('on', i === cur));
+}
+addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+if (!reduce) {
+  // floating code glyphs
+  const gl = $('#glyphs'), G = ['{ }', '</>', '01', '0x', '&&', '#!', '>_', ';', '[]', '::', 'sudo', 'py', '404', '=>'];
+  for (let i = 0; i < 16; i++) {
+    const e = document.createElement('span'); e.textContent = G[i % G.length];
+    e.style.left = Math.random() * 100 + 'vw'; e.style.setProperty('--s', (11 + Math.random() * 14) + 'px');
+    e.style.setProperty('--d', (14 + Math.random() * 14) + 's'); e.style.setProperty('--dl', (-Math.random() * 20) + 's');
+    e.style.setProperty('--r', (Math.random() * 120 - 60) + 'deg'); gl.appendChild(e);
+  }
+  // heading scramble
+  const CH = '█▓▒░#$%&@01<>/\\';
+  function scramble(h) {
+    const t = h.textContent; let f = 0;
+    const iv = setInterval(() => {
+      h.textContent = [...t].map((c, i) => c === ' ' ? c : (i < f / 2 ? c : CH[Math.random() * CH.length | 0])).join('');
+      if (++f > t.length * 2 + 2) { clearInterval(iv); h.textContent = t; }
+    }, 40);
+  }
+  const hio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { scramble($('h2', e.target)); hio.unobserve(e.target); } }), { threshold: .6 });
+  $$('.sh').forEach(h => hio.observe(h));
+  // stagger card reveal
+  $$('.card').forEach((c, i) => c.style.transitionDelay = ((i % 3) * 90) + 'ms');
+  // 3D tilt
+  $$('.id-card, .icard').forEach(c => {
+    c.addEventListener('pointermove', e => {
+      if (e.pointerType === 'touch') return;
+      const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      c.style.transition = 'transform .1s'; c.style.transform = `perspective(800px) rotateY(${x * 10}deg) rotateX(${-y * 10}deg)`;
+    });
+    c.addEventListener('pointerleave', () => { c.style.transition = 'transform .5s'; c.style.transform = ''; });
+  });
+  // click burst
+  addEventListener('pointerdown', e => {
+    for (let i = 0; i < 9; i++) {
+      const b = document.createElement('i'); b.className = 'burst';
+      const a = i / 9 * 6.283, d = 26 + Math.random() * 26;
+      b.style.left = e.clientX + 'px'; b.style.top = e.clientY + 'px';
+      b.style.setProperty('--x', Math.cos(a) * d + 'px'); b.style.setProperty('--y', Math.sin(a) * d + 'px');
+      document.body.appendChild(b); setTimeout(() => b.remove(), 650);
+    }
+  });
+}
+// section headings: mark .sh as revealed (for the line draw)
+$$('.sh').forEach(h => { const o = new IntersectionObserver(es => { if (es[0].isIntersecting) { h.classList.add('in'); o.disconnect(); } }, { threshold: .5 }); o.observe(h); });
 
 })();

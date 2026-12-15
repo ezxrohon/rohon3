@@ -239,3 +239,46 @@ footer b{color:var(--red)}
 .ic-rows span{color:var(--muted);min-width:84px}
 .ic-rows b{font-weight:500;color:#f5c9cd;flex:1;min-width:0;overflow-wrap:anywhere}
 #icCopy{margin-top:14px}
+
+/* ===== extra animation ===== */
+#prog{position:fixed;top:0;left:0;height:3px;width:0;z-index:120;background:linear-gradient(90deg,var(--deep),var(--red),#fff);box-shadow:0 0 12px var(--red)}
+.glyphs{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.glyphs span{position:absolute;bottom:-40px;color:rgba(255,30,45,.28);font-size:var(--s,16px);animation:rise var(--d,14s) linear infinite;animation-delay:var(--dl,0s)}
+@keyframes rise{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:1}90%{opacity:.8}100%{transform:translateY(-110vh) rotate(var(--r,40deg));opacity:0}}
+.sh::after{transform-origin:left;transform:scaleX(0);transition:transform 1.1s .25s cubic-bezier(.2,.8,.2,1)}
+.sh.in::after{transform:none}
+nav a.on{color:var(--red);border-color:var(--line);background:rgba(255,30,45,.08);text-shadow:0 0 8px rgba(255,30,45,.6)}
+.btn::after,.lk::after{content:'';position:absolute;top:0;left:-120%;width:60%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);pointer-events:none}
+.btn:hover::after,.lk:hover::after{left:140%;transition:left .7s}
+.lk{position:relative;overflow:hidden}
+.btn.solid{animation:btnp 2.4s ease-in-out infinite}
+@keyframes btnp{50%{box-shadow:0 0 22px rgba(255,30,45,.6)}}
+.stat b{animation:statg 3s ease-in-out infinite alternate}
+@keyframes statg{from{text-shadow:0 0 8px rgba(255,30,45,.4)}to{text-shadow:0 0 22px rgba(255,30,45,.95)}}
+.meter i::after{content:'';position:absolute;top:0;bottom:0;width:40px;right:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.7));animation:sweep 2s linear infinite}
+@keyframes sweep{from{transform:translateX(-80px);opacity:0}30%{opacity:1}to{transform:translateX(0);opacity:0}}
+.logo:hover{animation:lg .4s steps(2) 2}
+@keyframes lg{0%{transform:translate(2px,0);text-shadow:-2px 0 var(--red)}50%{transform:translate(-2px,1px);text-shadow:2px 0 #00e5ff}100%{transform:none}}
+.card{transition:transform .25s,border-color .25s,box-shadow .25s,opacity .7s,translate .7s}
+.card::after{content:'';position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--red);box-shadow:0 0 10px var(--red);transition:width .45s}
+.card:hover::after{width:100%}
+.tags span{transition:.2s}.card:hover .tags span{border-color:var(--red);color:#fff;background:rgba(255,30,45,.15)}
+/* intro card rows type in */
+.reveal.in .ic-rows div{animation:rowIn .6s both}
+.reveal.in .ic-rows div:nth-child(1){animation-delay:.2s}.reveal.in .ic-rows div:nth-child(2){animation-delay:.4s}
+.reveal.in .ic-rows div:nth-child(3){animation-delay:.6s}.reveal.in .ic-rows div:nth-child(4){animation-delay:.8s}
+.reveal.in .ic-rows div:nth-child(5){animation-delay:1s}.reveal.in .ic-rows div:nth-child(6){animation-delay:1.2s}
+@keyframes rowIn{from{opacity:0;transform:translateX(-18px);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
+.ic-top{animation:icp 3s ease-in-out infinite alternate}
+@keyframes icp{from{opacity:.75}to{opacity:1;letter-spacing:.14em}}
+/* bot panel rows */
+.prow{animation:rowIn .6s both;animation-delay:var(--rd,0s)}
+.ecg{width:64px;height:20px;flex-shrink:0;overflow:visible}
+.ecg polyline{fill:none;stroke:var(--red);stroke-width:1.6;stroke-dasharray:130;stroke-dashoffset:130;filter:drop-shadow(0 0 3px var(--red));animation:ecg 2.2s linear infinite}
+@keyframes ecg{to{stroke-dashoffset:-130}}
+.p-meter i{animation:meterp 2.4s ease-in-out infinite alternate}
+@keyframes meterp{from{filter:brightness(.9)}to{filter:brightness(1.5)}}
+/* click burst */
+.burst{position:fixed;width:5px;height:5px;background:var(--red);border-radius:50%;pointer-events:none;z-index:9998;box-shadow:0 0 8px var(--red);animation:burst .6s ease-out forwards}
+@keyframes burst{to{transform:translate(var(--x),var(--y)) scale(0);opacity:0}}
+@media(max-width:860px){.ecg{display:none}}
