@@ -35,6 +35,7 @@
     <nav id="nav">
       <a href="#home">home</a>
       <a href="#projects">projects</a>
+      <a href="#panel">bot panel</a>
       <a href="#skills">skills</a>
       <a href="#terminal">terminal</a>
       <a href="#contact">contact</a>
@@ -102,7 +103,7 @@
     </div>
     <div class="grid" id="grid">
 
-      <article class="card reveal" data-c="bot">
+      <article class="card reveal" data-bot="runak-userbot" data-c="bot">
         <div class="c-top"><span class="pth">~/runak-userbot</span><span class="st live">● ONLINE</span></div>
         <h3>Runak Userbot</h3>
         <p>Telethon userbot with a deployer-style /start, paged "Dark Proxy" help menus and a bot-DM control panel.</p>
@@ -111,7 +112,7 @@
         <a class="c-link" href="https://t.me/Runak_userbot" target="_blank" rel="noopener">@Runak_userbot</a>
       </article>
 
-      <article class="card reveal" data-c="bot">
+      <article class="card reveal" data-bot="runak-bot" data-c="bot">
         <div class="c-top"><span class="pth">~/runak-bot</span><span class="st live">● ONLINE</span></div>
         <h3>Runak Bot</h3>
         <p>Group management and fun bot with a colourful premium UI, built to be tailored per server.</p>
@@ -128,7 +129,7 @@
         <div class="tags"><span>JavaScript</span><span>Vercel</span><span>Firestore</span><span>PWA</span></div>
       </article>
 
-      <article class="card reveal" data-c="bot music">
+      <article class="card reveal" data-bot="elina" data-c="bot music">
         <div class="c-top"><span class="pth">~/elina-music</span><span class="st live">● ONLINE</span></div>
         <h3>Elina X Music</h3>
         <p>Telegram voice-chat music bot with a clean premium look.</p>
@@ -136,14 +137,14 @@
         <a class="c-link" href="https://t.me/ELINAMUSICBOT" target="_blank" rel="noopener">@ELINAMUSICBOT</a>
       </article>
 
-      <article class="card reveal" data-c="bot music">
+      <article class="card reveal" data-bot="roxy" data-c="bot music">
         <div class="c-top"><span class="pth">~/roxy-music</span><span class="st live">● ONLINE</span></div>
         <h3>Roxy X Music</h3>
         <p>Branded music bot from the Roh4n-music source: custom name, thumbnails and watermark.</p>
         <div class="tags"><span>Python</span><span>Pyrogram</span><span>Music</span></div>
       </article>
 
-      <article class="card reveal" data-c="bot music">
+      <article class="card reveal" data-bot="ruhi" data-c="bot music">
         <div class="c-top"><span class="pth">~/ruhi-x-music</span><span class="st live">● ONLINE</span></div>
         <h3>Ruhi X Music</h3>
         <p>Music bot merged from CloneMusic and VANSHIKA_MUSIC into one fast, rebranded codebase.</p>
@@ -151,14 +152,14 @@
         <a class="c-link" href="https://github.com/ezxrohon/ruhi-x-music" target="_blank" rel="noopener">ezxrohon/ruhi-x-music</a>
       </article>
 
-      <article class="card reveal" data-c="bot ai">
+      <article class="card reveal" data-bot="sneha" data-c="bot ai">
         <div class="c-top"><span class="pth">~/sneha-bot</span><span class="st live">● ONLINE</span></div>
         <h3>Sneha AI</h3>
         <p>Hinglish chatbot persona powered by Groq, deployed free on Render, with Runak bot features ported in.</p>
         <div class="tags"><span>telebot</span><span>Groq</span><span>Render</span></div>
       </article>
 
-      <article class="card reveal" data-c="bot">
+      <article class="card reveal" data-bot="stranger" data-c="bot">
         <div class="c-top"><span class="pth">~/stranger-chaos</span><span class="st live">● ONLINE</span></div>
         <h3>Stranger Chaos</h3>
         <p>Anonymous stranger-chat bot for Telegram, upgraded with a stylish UI and more features.</p>
@@ -195,10 +196,28 @@
   </div>
 </section>
 
+<!-- ===== BOT PANEL ===== -->
+<section id="panel">
+  <div class="wrap">
+    <div class="sh reveal"><span class="n">02</span><h2>Bot Panel</h2></div>
+    <div class="panel reveal">
+      <div class="bar"><i></i><i></i><i></i><b>bot_panel.sh --status</b></div>
+      <div class="p-sum">
+        <div class="p-big"><b id="pOn">0</b><span>/<em id="pAll">0</em> online</span></div>
+        <div class="p-meter"><i id="pBar"></i></div>
+        <div class="p-meta"><span id="pTime">checking…</span>
+          <button class="chip" id="pRef">↻ refresh</button>
+          <a class="chip" href="https://index-copy-ebon.vercel.app/" target="_blank" rel="noopener">owner panel →</a></div>
+      </div>
+      <div id="pList"><div class="p-empty">loading bots…</div></div>
+    </div>
+  </div>
+</section>
+
 <!-- ===== SKILLS ===== -->
 <section id="skills">
   <div class="wrap">
-    <div class="sh reveal"><span class="n">02</span><h2>Skills</h2></div>
+    <div class="sh reveal"><span class="n">03</span><h2>Skills</h2></div>
     <div class="skills">
       <div class="reveal" id="meters">
         <div class="skill"><div class="t">Python <span>90%</span></div><div class="meter"><i data-w="90"></i></div></div>
@@ -225,7 +244,7 @@
 <!-- ===== TERMINAL ===== -->
 <section id="terminal">
   <div class="wrap">
-    <div class="sh reveal"><span class="n">03</span><h2>Terminal</h2></div>
+    <div class="sh reveal"><span class="n">04</span><h2>Terminal</h2></div>
     <div class="term reveal">
       <div class="bar"><i></i><i></i><i></i><b>guest@roh4n:~</b></div>
       <div id="out"></div>
@@ -238,7 +257,7 @@
 <!-- ===== CONTACT ===== -->
 <section id="contact">
   <div class="wrap">
-    <div class="sh reveal"><span class="n">04</span><h2>Contact</h2></div>
+    <div class="sh reveal"><span class="n">05</span><h2>Contact</h2></div>
     <div class="links reveal">
       <a class="lk" href="https://t.me/Xz_roh4n" target="_blank" rel="noopener"><i class="fa-brands fa-telegram"></i><div><small>telegram</small><b>@Xz_roh4n</b></div></a>
       <a class="lk" href="https://t.me/rohon_x04" target="_blank" rel="noopener"><i class="fa-brands fa-telegram"></i><div><small>telegram (alt)</small><b>@rohon_x04</b></div></a>

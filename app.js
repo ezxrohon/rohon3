@@ -193,4 +193,56 @@ inp.addEventListener('keydown', e => {
   else if (e.key === 'ArrowDown') { inp.value = hp < hist.length - 1 ? hist[++hp] : (hp = hist.length, ''); e.preventDefault(); }
 });
 $$('[data-run]').forEach(b => b.onclick = () => run(b.dataset.run));
+/* ---------- bot panel ---------- */
+const FALLBACK = [
+  { id: 'runak-userbot', name: 'Runak Userbot', type: 'userbot', handle: '@Runak_userbot', link: 'https://t.me/Runak_userbot', status: 'online', note: 'Telethon · 60+ plugins' },
+  { id: 'runak-bot', name: 'Runak Bot', type: 'group bot', handle: '@Im_runakbot', link: 'https://t.me/Im_runakbot', status: 'online', note: 'moderation · games' },
+  { id: 'elina', name: 'Elina X Music', type: 'music bot', handle: '@ELINAMUSICBOT', link: 'https://t.me/ELINAMUSICBOT', status: 'online', note: 'voice-chat music' },
+];
+const LBL = { online: '● ONLINE', offline: '● OFFLINE', maintenance: '◐ MAINTENANCE', check: '… CHECKING' };
+let BOTS = [];
+async function loadBots() {
+  try { const r = await fetch('bots.json?_=' + Date.now(), { cache: 'no-store' }); BOTS = (await r.json()).bots; }
+  catch { BOTS = FALLBACK; }
+  BOTS.forEach(b => b.live = b.ping ? 'check' : b.status);
+  renderPanel();
+  await checkPings();
+}
+function el(tag, cls, txt) { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+function renderPanel() {
+  const list = $('#pList'); list.textContent = '';
+  BOTS.forEach(b => {
+    const row = el('div', 'prow ' + b.live);
+    row.appendChild(el('span', 'dot'));
+    const n = el('div', 'pn'); n.appendChild(el('b', '', b.name));
+    if (b.handle && /^https:\/\//.test(b.link || '')) { const a = el('a', '', b.handle); a.href = b.link; a.target = '_blank'; a.rel = 'noopener'; n.appendChild(a); }
+    else n.appendChild(el('small', '', b.handle || 'private'));
+    row.appendChild(n);
+    row.appendChild(el('span', 'pt', b.type || 'bot'));
+    row.appendChild(el('span', 'pnote', b.note || ''));
+    row.appendChild(el('span', 'pst', LBL[b.live] || LBL.offline));
+    list.appendChild(row);
+  });
+  const on = BOTS.filter(b => b.live === 'online').length;
+  $('#pOn').textContent = on; $('#pAll').textContent = BOTS.length;
+  $('#pBar').style.width = (BOTS.length ? on / BOTS.length * 100 : 0) + '%';
+  $$('.card[data-bot]').forEach(c => {
+    const b = BOTS.find(x => x.id === c.dataset.bot), st = $('.st', c);
+    if (!b || !st) return;
+    st.className = 'st ' + (b.live === 'online' ? 'live' : b.live === 'maintenance' ? 'build' : 'priv');
+    st.textContent = b.live === 'online' ? '● ONLINE' : b.live === 'maintenance' ? '◐ MAINTENANCE' : b.live === 'check' ? '… CHECKING' : '● OFFLINE';
+  });
+}
+async function ping(url) {
+  const c = new AbortController(), t = setTimeout(() => c.abort(), 9000);
+  try { await fetch(url, { mode: 'no-cors', cache: 'no-store', signal: c.signal }); return 'online'; }
+  catch { return 'offline'; } finally { clearTimeout(t); }
+}
+async function checkPings() {
+  await Promise.all(BOTS.filter(b => b.ping).map(async b => { b.live = await ping(b.ping); renderPanel(); }));
+  $('#pTime').textContent = 'checked ' + new Date().toLocaleTimeString();
+}
+$('#pRef').onclick = () => { BOTS.forEach(b => { if (b.ping) b.live = 'check'; }); renderPanel(); checkPings(); };
+loadBots(); setInterval(() => BOTS.some(b => b.ping) && checkPings(), 60000);
+
 })();
