@@ -87,18 +87,20 @@ h1.glitch::after{color:#00e5ff;opacity:.55;transform:translate(-3px,0);clip-path
 .av-wrap{position:relative;width:118px;height:140px;border-radius:16px;overflow:hidden;flex-shrink:0;animation:float 4s ease-in-out infinite,glow 2.2s ease-in-out infinite alternate;transition:transform .3s}
 .av-wrap:hover{transform:scale(1.06) rotate(-2deg)}
 .av-wrap::before{content:'';position:absolute;inset:-60%;background:conic-gradient(from 0deg,transparent 0 55%,var(--deep) 70%,var(--red) 85%,#fff 92%,transparent);animation:spin 3s linear infinite}
-.avatar{position:absolute;inset:3px;border-radius:13px;overflow:hidden;background:#000;z-index:1;animation:gl 10s infinite}
-.avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;animation:swapA 10s infinite,zoom 6s ease-in-out infinite alternate}
+.avatar{position:absolute;inset:3px;border-radius:13px;overflow:hidden;background:#000;z-index:1;animation:gl 15s infinite}
+.avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;animation:swapA 15s infinite,zoom 6s ease-in-out infinite alternate}
 .avatar img.b{animation-name:swapB,zoom}
+.avatar img.c{animation-name:swapC,zoom}
 .avatar::after{content:'';position:absolute;left:0;right:0;top:-35%;height:35%;background:linear-gradient(transparent,rgba(255,30,45,.38),transparent);animation:scanm 2.6s linear infinite;z-index:2;pointer-events:none}
-@keyframes swapA{0%,42%{opacity:1}50%,92%{opacity:0}100%{opacity:1}}
-@keyframes swapB{0%,42%{opacity:0}50%,92%{opacity:1}100%{opacity:0}}
+@keyframes swapA{0%,27%{opacity:1}33%,94%{opacity:0}100%{opacity:1}}
+@keyframes swapB{0%,27%{opacity:0}33%,60%{opacity:1}66%,100%{opacity:0}}
+@keyframes swapC{0%,60%{opacity:0}66%,94%{opacity:1}100%{opacity:0}}
 @keyframes zoom{from{transform:scale(1)}to{transform:scale(1.1)}}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes float{50%{transform:translateY(-6px)}}
 @keyframes glow{from{box-shadow:0 0 10px rgba(255,30,45,.35)}to{box-shadow:0 0 26px rgba(255,30,45,.8)}}
 @keyframes scanm{to{top:105%}}
-@keyframes gl{0%,40%,52%,90%,100%{transform:none;filter:none}43%{transform:translateX(-4px);filter:hue-rotate(160deg) saturate(2)}46%{transform:translateX(4px) skewX(4deg)}49%{transform:translateX(-2px);filter:contrast(1.6)}93%{transform:translateX(3px);filter:hue-rotate(-160deg)}96%{transform:translateX(-3px) skewX(-3deg)}}
+@keyframes gl{0%,28%,34%,61%,67%,95%,100%{transform:none;filter:none}29%{transform:translateX(-4px);filter:hue-rotate(160deg) saturate(2)}31%{transform:translateX(4px) skewX(4deg)}33%{transform:translateX(-2px);filter:contrast(1.6)}62%{transform:translateX(3px);filter:hue-rotate(-160deg)}64%{transform:translateX(-3px) skewX(-3deg)}66%{transform:translateX(2px);filter:contrast(1.6)}96%{transform:translateX(-3px);filter:hue-rotate(160deg)}98%{transform:translateX(3px) skewX(3deg)}}
 .id-top h3{font:700 1.2rem var(--head);letter-spacing:.1em;color:#fff}
 .id-top small{color:var(--red);font-size:.72rem;letter-spacing:.14em}
 .live{display:inline-flex;align-items:center;gap:7px;margin-top:6px;font-size:.7rem;color:#ff8a93}
