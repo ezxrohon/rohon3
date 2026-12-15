@@ -224,3 +224,18 @@ footer b{color:var(--red)}
 .prow.check .pst{color:var(--muted);border-color:var(--line)}
 .p-empty{padding:24px;color:var(--muted);font-size:.8rem}
 @media(max-width:860px){.p-sum{grid-template-columns:1fr;gap:14px}.p-meta{justify-content:flex-start}.pnote{display:none}.prow{padding:14px 16px}}
+
+/* ===== intro card ===== */
+.icard{max-width:520px;border:1px solid var(--line);background:var(--panel);padding:22px 24px;position:relative;box-shadow:0 0 40px rgba(255,30,45,.12)}
+.icard::before,.icard::after{content:'';position:absolute;width:18px;height:18px;border:2px solid var(--red)}
+.icard::before{top:-2px;left:-2px;border-right:0;border-bottom:0}
+.icard::after{bottom:-2px;right:-2px;border-left:0;border-top:0}
+.ic-top{text-align:center;font-size:1.05rem;color:var(--red);text-shadow:var(--glow);letter-spacing:.08em;margin-bottom:6px}
+.ic-line{text-align:center;color:var(--deep);font-size:.8rem;overflow:hidden;white-space:nowrap}
+.ic-rows{padding:10px 4px}
+.ic-rows div{display:flex;gap:12px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:.84rem}
+.ic-rows div:last-child{border:0}
+.ic-rows div::before{content:'•';color:var(--red)}
+.ic-rows span{color:var(--muted);min-width:84px}
+.ic-rows b{font-weight:500;color:#f5c9cd;flex:1;min-width:0;overflow-wrap:anywhere}
+#icCopy{margin-top:14px}

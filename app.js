@@ -245,4 +245,13 @@ async function checkPings() {
 $('#pRef').onclick = () => { BOTS.forEach(b => { if (b.ping) b.live = 'check'; }); renderPanel(); checkPings(); };
 loadBots(); setInterval(() => BOTS.some(b => b.ping) && checkPings(), 60000);
 
+/* ---------- intro card copy ---------- */
+$('#icCopy').onclick = async () => {
+  const rows = $$('#icRows div').map(d => `│• ${$('span', d).textContent} : ${$('b', d).textContent}`).join('\n');
+  const txt = `╭──────────────────╮\n│  *꒷꒦ ♡ 𝐈𝗻𝘁𝗿𝙤 𝐂𝙖𝗿𝐝 ♡꒦꒷*\n│╭──────꒷꒦♡꒦꒷─────\n${rows}\n│╰──────────────\n╰─────────────────╯`;
+  const b = $('#icCopy');
+  try { await navigator.clipboard.writeText(txt); b.textContent = '✓ copied'; } catch { b.textContent = 'copy blocked'; }
+  setTimeout(() => b.textContent = '⧉ copy card', 1800);
+};
+
 })();
