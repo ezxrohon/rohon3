@@ -159,7 +159,7 @@ const hist = []; let hp = 0;
 function print(html) { out.insertAdjacentHTML('beforeend', html + '\n'); out.scrollTop = out.scrollHeight; }
 const C = {
   help: () => `<span class="c">commands</span>\n  whoami     who am i\n  projects   list everything I build\n  skills     my stack\n  contact    how to reach me\n  social     all links\n  date       current time\n  sudo hack  try it\n  clear      wipe the screen`,
-  whoami: () => `<span class="c">ROH4N</span> // coder · Telegram bot builder\nfounder of Apex Network, co-owner @IsolatedBytes\nlives in Python, ships on free tiers, never stops learning.`,
+  whoami: () => `<span class="c">ROH4N</span> // coder · Telegram bot builder\nfounder of Apex Network\nlives in Python, ships on free tiers, never stops learning.`,
   projects: () => `<span class="c">~/projects</span>\n  runak-userbot   telethon userbot, 60+ plugins\n  runak-bot       group management + games\n  runak-music     web music player, 50+ sources\n  elina / roxy / ruhi   music bots\n  sneha-ai        Hinglish Groq chatbot\n  stranger-chaos  anonymous chat bot\n  nexora-ai       my own AI assistant\n  runaksta        Instagram alternative\n  runakrc         Unity racing game\n<span class="m">scroll up to ./projects for the full cards</span>`,
   skills: () => `<span class="c">stack</span>\n  python, telethon, pyrogram, aiogram\n  node, firebase, vercel, render\n  unity c#, three.js, github actions\n  llm apis (groq & more)`,
   contact: () => `<span class="c">reach me</span>\n  telegram  <a href="https://t.me/Xz_roh4n" target="_blank">@Xz_roh4n</a> / <a href="https://t.me/rohon_x04" target="_blank">@rohon_x04</a>\n  channel   <a href="https://t.me/apex2network" target="_blank">Apex Network</a>`,

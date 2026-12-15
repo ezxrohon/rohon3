@@ -84,9 +84,12 @@ h1.glitch::after{color:#00e5ff;opacity:.55;transform:translate(-3px,0);clip-path
 .id-card::before{top:-2px;left:-2px;border-right:0;border-bottom:0}
 .id-card::after{bottom:-2px;right:-2px;border-left:0;border-top:0}
 .id-top{display:flex;gap:18px;align-items:center;padding:22px 22px 10px}
-.avatar{width:96px;height:96px;object-fit:cover;clip-path:polygon(25% 3%,75% 3%,98% 50%,75% 97%,25% 97%,2% 50%);border:0;background:var(--red);padding:0;flex-shrink:0;filter:grayscale(.25) contrast(1.1)}
+.avatar{width:104px;height:120px;position:relative;overflow:hidden;clip-path:polygon(25% 3%,75% 3%,98% 50%,75% 97%,25% 97%,2% 50%);background:var(--red);flex-shrink:0}
+.avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;animation:swapA 10s infinite}
+.avatar img.b{animation-name:swapB}
+@keyframes swapA{0%,42%{opacity:1}50%,92%{opacity:0}100%{opacity:1}}
+@keyframes swapB{0%,42%{opacity:0}50%,92%{opacity:1}100%{opacity:0}}
 .av-wrap{position:relative;flex-shrink:0;filter:drop-shadow(0 0 10px rgba(255,30,45,.6))}
-.av-wrap img{display:block}
 .id-top h3{font:700 1.2rem var(--head);letter-spacing:.1em;color:#fff}
 .id-top small{color:var(--red);font-size:.72rem;letter-spacing:.14em}
 .live{display:inline-flex;align-items:center;gap:7px;margin-top:6px;font-size:.7rem;color:#ff8a93}
