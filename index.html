@@ -1,311 +1,40 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ROH4N // coder · bot builder</title>
-<meta name="description" content="Roh4n — Telegram bot developer, userbot builder and founder of Apex Network.">
-<meta name="theme-color" content="#050001">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ROHON-X04 | Developer Portfolio</title>
+
 </head>
 <body>
-
-<div id="cd"></div><div id="co"></div>
-<canvas id="bg"></canvas>
-<div class="vlines" id="vlines"></div>
-<div id="prog"></div>
-<div class="glyphs" id="glyphs"></div>
-<div class="scan"></div><div class="vignette"></div>
-
-<!-- ===== INTRO GATE ===== -->
-<div id="gate">
-  <div class="gate-box">
-    <div class="bar"><i></i><i></i><i></i><b>root@roh4n:~</b></div>
-    <div id="boot"></div>
-    <button class="enter" id="enter">[ ENTER SYSTEM ]</button>
-  </div>
+<h1></h1>
+<section id="page"><div id="fx" aria-hidden="true"></div><div id="wrap">
+<header class="box"><button id="logo" aria-label="Back to intro"><img alt=""></button><nav id="tabs"></nav></header>
+<div id="body"></div>
+<button id="back">Back</button>
+</div></section>
+<template id="card-t"><div id="stage" class="rise" style="--i:1"><div id="card"><div class="aura"></div><div class="face"></div><img src="/assets/char1.jpg" alt="My character"><i class="spark" style="left:4%;animation-delay:0s"></i><i class="spark" style="left:14%;animation-delay:1.4s"></i><i class="spark" style="left:27%;animation-delay:2.2s"></i><i class="spark" style="left:72%;animation-delay:0.7s"></i><i class="spark" style="left:86%;animation-delay:1.9s"></i><i class="spark" style="left:96%;animation-delay:2.8s"></i><div class="ring"></div><div class="tag">ROHON-X04</div></div></div></template>
+<nav id="bar" class="ui glass" aria-label="Social links"></nav>
+<div id="panel">
+<div id="me" class="ui glass" style="--d:.08s"><img src="/assets/char1.jpg" alt="Profile photo"></div>
+<button class="ui glass nav" id='home' style="--d:0.15s"><span>Home</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+<button class="ui glass nav" style="--d:0.23s"><span>About me</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+<button class="ui glass nav" style="--d:0.31s"><span>Projects</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+<button class="ui glass nav" style="--d:0.39s"><span>Skills</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+<button class="ui glass nav" style="--d:0.47s"><span>Contact</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
 </div>
 
-<header>
-  <div class="wrap">
-    <a href="#home" class="logo">ROH<b>4</b>N<span style="color:var(--red)">_</span></a>
-    <button class="burger" id="burger" aria-label="menu">≡</button>
-    <nav id="nav">
-      <a href="#home">home</a>
-      <a href="#projects">projects</a>
-      <a href="#panel">bot panel</a>
-      <a href="#skills">skills</a>
-      <a href="#terminal">terminal</a>
-      <a href="#contact">contact</a>
-    </nav>
-  </div>
-</header>
-
-<main>
-<!-- ===== HERO ===== -->
-<section class="hero" id="home">
-  <div class="wrap">
-    <div class="hero-grid">
-      <div>
-        <div class="kicker">SYSTEM ONLINE // WELCOME</div>
-        <h1 class="glitch" data-t="ROH4N">ROH<em>4</em>N</h1>
-        <div class="role">$ whoami → <span id="role"></span><i class="caret"></i></div>
-        <p class="lead">I build Telegram bots, userbots, music apps and AI tools. Python and Node by day, <span style="color:var(--red)">free-tier deploys</span> by night. Founder of Apex Network. Dream big, work silently.</p>
-        <div class="cta">
-          <a class="btn solid" href="#projects"><i class="fa-solid fa-folder-open"></i> view projects</a>
-          <a class="btn" href="https://t.me/Xz_roh4n" target="_blank" rel="noopener"><i class="fa-brands fa-telegram"></i> hire me</a>
-          <a class="btn" href="#terminal"><i class="fa-solid fa-terminal"></i> open terminal</a>
-        </div>
-      </div>
-
-      <aside class="id-card reveal">
-        <div class="bar"><i></i><i></i><i></i><b>intro_card.json</b></div>
-        <div class="id-top">
-          <div class="av-wrap"><div class="avatar"><img src="assets/char1.jpg" alt="Roh4n"><img src="assets/char2.jpg" alt="" class="b"><img src="assets/char3.jpg" alt="" class="c"></div></div>
-          <div>
-            <h3>ROH4N</h3>
-            <small>FOUNDER // APEX NETWORK</small><br>
-            <span class="live">available for custom work</span>
-          </div>
-        </div>
-        <div class="kv">
-          <div><span>name</span><b>ᥫ᭡Ꮢᴏʜꫝɴ 🌺</b></div>
-          <div><span>handle</span><b>@rohon_x04</b></div>
-          <div><span>country</span><b>India 🇮🇳</b></div>
-          <div><span>status</span><b>student · coder</b></div>
-          <div><span>role</span><b>coder · bot builder</b></div>
-          <div><span>core stack</span><b>Python · Telethon · Pyrogram</b></div>
-          <div><span>deploy</span><b>Render · Vercel · Firebase</b></div>
-          <div><span>mission</span><b>own the Telegram ecosystem</b></div>
-        </div>
-      </aside>
-    </div>
-
-    <div class="stats reveal">
-      <div class="stat"><b data-n="11" data-s="+">0</b><span>projects</span></div>
-      <div class="stat"><b data-n="60" data-s="+">0</b><span>userbot plugins</span></div>
-      <div class="stat"><b data-n="50" data-s="+">0</b><span>music sources</span></div>
-      <div class="stat"><b data-n="538">0</b><span>network members</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== INTRO CARD ===== -->
-<section id="intro">
-  <div class="wrap">
-    <div class="sh reveal"><span class="n">00</span><h2>Intro Card</h2></div>
-    <div class="icard reveal">
-      <div class="ic-top">*꒷꒦ ♡ 𝐈𝗻𝘁𝗿𝙤 𝐂𝙖𝗿𝐝 ♡꒦꒷*</div>
-      <div class="ic-line">╭──────꒷꒦♡꒦꒷──────╮</div>
-      <div class="ic-rows" id="icRows">
-        <div><span>𝒏𝒂𝒎𝐞</span><b>ᥫ᭡ Ꮢ ᴏ ʜ ꫝ ɴ 🌺</b></div>
-        <div><span>𝒓𝒐𝒍𝒆</span><b>coder · bot builder 💗</b></div>
-        <div><span>𝒇𝒐𝒄𝒖𝒔</span><b>Telegram bots &amp; userbots 🤖</b></div>
-        <div><span>𝒔𝒕𝒂𝒄𝒌</span><b>Python · Telethon · Pyrogram 🐍</b></div>
-        <div><span>𝒄𝒐𝒖𝒏𝒕𝒓𝒚</span><b>INDIAN 🇮🇳</b></div>
-        <div><span>𝒎𝒊𝒔𝒔𝒊𝒐𝒏</span><b>dream big, work silently ✨</b></div>
-      </div>
-      <div class="ic-line">╰──────────────────╯</div>
-      <button class="chip" id="icCopy">⧉ copy card</button>
-    </div>
-  </div>
-</section>
-
-<!-- ===== PROJECTS ===== -->
-<section id="projects">
-  <div class="wrap">
-    <div class="sh reveal"><span class="n">01</span><h2>Projects</h2></div>
-    <div class="filters reveal" id="filters">
-      <button class="chip on" data-f="all">all</button>
-      <button class="chip" data-f="bot">bots</button>
-      <button class="chip" data-f="music">music</button>
-      <button class="chip" data-f="web">web &amp; apps</button>
-      <button class="chip" data-f="ai">ai</button>
-      <button class="chip" data-f="game">game</button>
-    </div>
-    <div class="grid" id="grid">
-
-      <article class="card reveal" data-bot="runak-userbot" data-c="bot">
-        <div class="c-top"><span class="pth">~/runak-userbot</span><span class="st live">● ONLINE</span></div>
-        <h3>Runak Userbot</h3>
-        <p>Telethon userbot with a deployer-style /start, paged "Dark Proxy" help menus and a bot-DM control panel.</p>
-        <ul class="feat"><li>60+ plugins, ported from Dragon, Moon &amp; Ultroid</li><li>Telethon + Pyrogram sessions from one login</li><li>Voice-chat music, maintenance mode, broadcast</li></ul>
-        <div class="tags"><span>Python</span><span>Telethon</span><span>Pyrogram</span><span>Render</span></div>
-        <a class="c-link" href="https://t.me/Runak_userbot" target="_blank" rel="noopener">@Runak_userbot</a>
-      </article>
-
-      <article class="card reveal" data-bot="runak-bot" data-c="bot">
-        <div class="c-top"><span class="pth">~/runak-bot</span><span class="st live">● ONLINE</span></div>
-        <h3>Runak Bot</h3>
-        <p>Group management and fun bot with a colourful premium UI, built to be tailored per server.</p>
-        <ul class="feat"><li>Moderation &amp; admin tools</li><li>Fragment Collection &amp; Russian Roulette</li><li>Captcha verification for new members</li></ul>
-        <div class="tags"><span>Python</span><span>Telegram API</span><span>Games</span></div>
-        <a class="c-link" href="https://t.me/Im_runakbot" target="_blank" rel="noopener">@Im_runakbot</a>
-      </article>
-
-      <article class="card reveal" data-c="music web">
-        <div class="c-top"><span class="pth">~/runak-music</span><span class="st live">● ONLINE</span></div>
-        <h3>Runak Music</h3>
-        <p>Full web music player and PWA with premium tier, owner panel, public API and synced listening rooms.</p>
-        <ul class="feat"><li>50+ free sources, on/off per source</li><li>Synced lyrics, EQ, Listen Together rooms</li><li>AI hub, listening stats, installable app</li></ul>
-        <div class="tags"><span>JavaScript</span><span>Vercel</span><span>Firestore</span><span>PWA</span></div>
-      </article>
-
-      <article class="card reveal" data-bot="elina" data-c="bot music">
-        <div class="c-top"><span class="pth">~/elina-music</span><span class="st live">● ONLINE</span></div>
-        <h3>Elina X Music</h3>
-        <p>Telegram voice-chat music bot with a clean premium look.</p>
-        <div class="tags"><span>Python</span><span>Telegram</span><span>Music</span></div>
-        <a class="c-link" href="https://t.me/ELINAMUSICBOT" target="_blank" rel="noopener">@ELINAMUSICBOT</a>
-      </article>
-
-      <article class="card reveal" data-bot="roxy" data-c="bot music">
-        <div class="c-top"><span class="pth">~/roxy-music</span><span class="st live">● ONLINE</span></div>
-        <h3>Roxy X Music</h3>
-        <p>Branded music bot from the Roh4n-music source: custom name, thumbnails and Apex Network watermark.</p>
-        <div class="tags"><span>Python</span><span>Pyrogram</span><span>Music</span></div>
-      </article>
-
-      <article class="card reveal" data-bot="ruhi" data-c="bot music">
-        <div class="c-top"><span class="pth">~/ruhi-x-music</span><span class="st live">● ONLINE</span></div>
-        <h3>Ruhi X Music</h3>
-        <p>Music bot merged from CloneMusic and VANSHIKA_MUSIC into one fast, rebranded codebase.</p>
-        <div class="tags"><span>Python</span><span>Telegram</span><span>Music</span></div>
-        <a class="c-link" href="https://github.com/ezxrohon/ruhi-x-music" target="_blank" rel="noopener">ezxrohon/ruhi-x-music</a>
-      </article>
-
-      <article class="card reveal" data-bot="sneha" data-c="bot ai">
-        <div class="c-top"><span class="pth">~/sneha-bot</span><span class="st live">● ONLINE</span></div>
-        <h3>Sneha AI</h3>
-        <p>Hinglish chatbot persona powered by Groq, deployed free on Render, with Runak bot features ported in.</p>
-        <div class="tags"><span>telebot</span><span>Groq</span><span>Render</span></div>
-      </article>
-
-      <article class="card reveal" data-bot="stranger" data-c="bot">
-        <div class="c-top"><span class="pth">~/stranger-chaos</span><span class="st live">● ONLINE</span></div>
-        <h3>Stranger Chaos</h3>
-        <p>Anonymous stranger-chat bot for Telegram, upgraded with a stylish UI and more features.</p>
-        <div class="tags"><span>Python</span><span>aiogram 3</span><span>Anonymous chat</span></div>
-      </article>
-
-      <article class="card reveal" data-c="ai web">
-        <div class="c-top"><span class="pth">~/nexora-ai</span><span class="st build">◐ BUILDING</span></div>
-        <h3>NEXORA AI</h3>
-        <p>My own AI assistant. Red/black hacker UI, login with cloud history, word-by-word replies and image generation.</p>
-        <ul class="feat"><li>PDF reading, file send &amp; receive</li><li>Jarvis-style voice assistant with Android APK</li></ul>
-        <div class="tags"><span>AI</span><span>Web app</span><span>Android</span></div>
-        <a class="c-link" href="https://github.com/ezxrohon/Nexora-ai" target="_blank" rel="noopener">ezxrohon/Nexora-ai</a>
-      </article>
-
-      <article class="card reveal" data-c="web">
-        <div class="c-top"><span class="pth">~/runaksta</span><span class="st build">◐ BUILDING</span></div>
-        <h3>Runaksta</h3>
-        <p>My own Instagram alternative for Android: feed, stories, reels, DMs and privacy controls, on free-tier hosting.</p>
-        <div class="tags"><span>Android</span><span>Firebase</span><span>Cloudinary</span></div>
-        <a class="c-link" href="https://github.com/ezxrohon/runaksta" target="_blank" rel="noopener">ezxrohon/runaksta</a>
-      </article>
-
-      <article class="card reveal" data-c="game">
-        <div class="c-top"><span class="pth">~/runakrc</span><span class="st build">◐ BUILDING</span></div>
-        <h3>RunakRC</h3>
-        <p>Mobile open-world action racing game: street racing, drifting, katana heroes, city, jungle and traffic.</p>
-        <div class="tags"><span>Unity</span><span>C#</span><span>GitHub Actions → APK</span></div>
-        <a class="c-link" href="https://github.com/rohon-x04/runakrc" target="_blank" rel="noopener">rohon-x04/runakrc</a>
-      </article>
 
 
-    </div>
-  </div>
-</section>
 
-<!-- ===== BOT PANEL ===== -->
-<section id="panel">
-  <div class="wrap">
-    <div class="sh reveal"><span class="n">02</span><h2>Bot Panel</h2></div>
-    <div class="panel reveal">
-      <div class="bar"><i></i><i></i><i></i><b>bot_panel.sh --status</b></div>
-      <div class="p-sum">
-        <div class="p-big"><b id="pOn">0</b><span>/<em id="pAll">0</em> online</span></div>
-        <div class="p-meter"><i id="pBar"></i></div>
-        <div class="p-meta"><span id="pTime">checking…</span>
-          <button class="chip" id="pRef">↻ refresh</button>
-          <a class="chip" href="https://index-copy-ebon.vercel.app/" target="_blank" rel="noopener">owner panel →</a></div>
-      </div>
-      <div id="pList"><div class="p-empty">loading bots…</div></div>
-    </div>
-  </div>
-</section>
 
-<!-- ===== SKILLS ===== -->
-<section id="skills">
-  <div class="wrap">
-    <div class="sh reveal"><span class="n">03</span><h2>Skills</h2></div>
-    <div class="skills">
-      <div class="reveal" id="meters">
-        <div class="skill"><div class="t">Python <span>90%</span></div><div class="meter"><i data-w="90"></i></div></div>
-        <div class="skill"><div class="t">Telegram bots &amp; userbots <span>92%</span></div><div class="meter"><i data-w="92"></i></div></div>
-        <div class="skill"><div class="t">JavaScript / Node <span>75%</span></div><div class="meter"><i data-w="75"></i></div></div>
-        <div class="skill"><div class="t">API integration <span>82%</span></div><div class="meter"><i data-w="82"></i></div></div>
-        <div class="skill"><div class="t">Free deploy (Render · Vercel · Actions) <span>85%</span></div><div class="meter"><i data-w="85"></i></div></div>
-        <div class="skill"><div class="t">UI design &amp; video editing <span>70%</span></div><div class="meter"><i data-w="70"></i></div></div>
-      </div>
-      <div class="pkgs reveal">
-        <div><b>telethon</b><span>userbots</span></div>
-        <div><b>pyrogram / pytgcalls</b><span>vc music</span></div>
-        <div><b>aiogram / telebot</b><span>bots</span></div>
-        <div><b>firebase · firestore</b><span>database &amp; auth</span></div>
-        <div><b>vercel · render</b><span>hosting</span></div>
-        <div><b>three.js · unity</b><span>games</span></div>
-        <div><b>github actions</b><span>apk builds</span></div>
-        <div><b>groq · llm apis</b><span>ai</span></div>
-      </div>
-    </div>
-  </div>
-</section>
 
-<!-- ===== TERMINAL ===== -->
-<section id="terminal">
-  <div class="wrap">
-    <div class="sh reveal"><span class="n">04</span><h2>Terminal</h2></div>
-    <div class="term reveal">
-      <div class="bar"><i></i><i></i><i></i><b>guest@roh4n:~</b></div>
-      <div id="out"></div>
-      <div class="inl"><label>guest@roh4n:~$</label><input id="cmd" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="type a command…"></div>
-    </div>
-    <div class="hint reveal">try: <button data-run="help">help</button><button data-run="whoami">whoami</button><button data-run="projects">projects</button><button data-run="skills">skills</button><button data-run="contact">contact</button><button data-run="sudo hack">sudo hack</button></div>
-  </div>
-</section>
 
-<!-- ===== CONTACT ===== -->
-<section id="contact">
-  <div class="wrap">
-    <div class="sh reveal"><span class="n">05</span><h2>Contact</h2></div>
-    <div class="links reveal">
-      <a class="lk" href="https://t.me/Xz_roh4n" target="_blank" rel="noopener"><i class="fa-brands fa-telegram"></i><div><small>telegram</small><b>@Xz_roh4n</b></div></a>
-      <a class="lk" href="https://t.me/rohon_x04" target="_blank" rel="noopener"><i class="fa-brands fa-telegram"></i><div><small>telegram (alt)</small><b>@rohon_x04</b></div></a>
-      <a class="lk" href="https://t.me/apex2network" target="_blank" rel="noopener"><i class="fa-solid fa-satellite-dish"></i><div><small>channel</small><b>Apex Network</b></div></a>
-      <a class="lk" href="https://github.com/ezxrohon" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i><div><small>github</small><b>ezxrohon</b></div></a>
-      <a class="lk" href="https://github.com/rohon-x04" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i><div><small>github</small><b>rohon-x04</b></div></a>
-      <a class="lk" href="https://youtube.com/@rohon_zc" target="_blank" rel="noopener"><i class="fa-brands fa-youtube"></i><div><small>youtube</small><b>@rohon_zc</b></div></a>
-      <a class="lk" href="https://www.instagram.com/rohon_x4_" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i><div><small>instagram</small><b>@rohon_x4_</b></div></a>
-      <a class="lk" href="https://www.instagram.com/roh4n_editz" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i><div><small>instagram (edits)</small><b>@roh4n_editz</b></div></a>
-      <a class="lk" href="#panel"><i class="fa-solid fa-gauge-high"></i><div><small>live status</small><b>Bot panel</b></div></a>
-    </div>
-  </div>
-</section>
-</main>
 
-<footer>
-  <div class="wrap">© 2026 <b>ROH4N</b> // Apex Network · built with <span style="color:var(--red)">♥</span> and too much caffeine</div>
-</footer>
 
-<button class="fab" id="snd" title="toggle sound"><i class="fa-solid fa-volume-xmark"></i></button>
-<audio id="bgm" loop preload="none"><source src="https://files.catbox.moe/iw77sd.mp3" type="audio/mpeg"></audio>
 
-<script src="app.js"></script>
+
+
+<script type="module" src="/src/main.ts"></script>
 </body>
 </html>
