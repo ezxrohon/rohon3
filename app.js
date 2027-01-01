@@ -72,36 +72,49 @@ for (let i = 0; i < 26; i++) {
   s.style.opacity = Math.random() * .4 + .08;
   vl.appendChild(s);
 }
-const cv = $('#bg'), cx = cv.getContext('2d');
-let W, H, pts = [];
+const cv = $('#bg'), cx = cv.getContext('2d', { alpha: true });
+let W = 0, H = 0, pts = [], raf = 0, lastFrame = 0;
 const mouse = { x: -999, y: -999 };
+const compact = matchMedia('(max-width: 700px)').matches || matchMedia('(pointer: coarse)').matches;
+const lowMotion = reduce || matchMedia('(prefers-reduced-data: reduce)').matches;
 function size() {
-  W = cv.width = innerWidth; H = cv.height = innerHeight;
-  const n = Math.min(90, Math.floor(W * H / 16000));
-  pts = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .4, vy: (Math.random() - .5) * .4, r: Math.random() * 1.4 + .5 }));
+  const dpr = Math.min(devicePixelRatio || 1, compact ? 1 : 1.5);
+  W = innerWidth; H = innerHeight;
+  cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+  cv.style.width = W + 'px'; cv.style.height = H + 'px';
+  cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const n = lowMotion ? 0 : Math.min(compact ? 28 : 58, Math.floor(W * H / (compact ? 28000 : 21000)));
+  pts = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .32, vy: (Math.random() - .5) * .32, r: Math.random() * 1.2 + .45 }));
 }
-addEventListener('resize', size); size();
-addEventListener('pointermove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
-function frame() {
+function stopCanvas() { if (raf) cancelAnimationFrame(raf); raf = 0; }
+function startCanvas() { if (!lowMotion && !document.hidden && !raf) raf = requestAnimationFrame(frame); }
+addEventListener('resize', () => { size(); stopCanvas(); startCanvas(); }, { passive: true });
+addEventListener('pointermove', e => { if (e.pointerType !== 'touch') { mouse.x = e.clientX; mouse.y = e.clientY; } }, { passive: true });
+document.addEventListener('visibilitychange', () => document.hidden ? stopCanvas() : startCanvas());
+function frame(now) {
+  raf = 0;
+  if (document.hidden || lowMotion) return;
+  // Cap background work to ~30fps; the page's foreground interactions remain smooth.
+  if (now - lastFrame < 32) { raf = requestAnimationFrame(frame); return; }
+  lastFrame = now;
   cx.clearRect(0, 0, W, H);
   for (const p of pts) {
     p.x += p.vx; p.y += p.vy;
     if (p.x < 0) p.x = W; else if (p.x > W) p.x = 0;
     if (p.y < 0) p.y = H; else if (p.y > H) p.y = 0;
-    cx.fillStyle = 'rgba(255,50,65,.7)';
-    cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 6.283); cx.fill();
+    cx.fillStyle = 'rgba(255,50,65,.7)'; cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 6.283); cx.fill();
   }
   for (let a = 0; a < pts.length; a++) {
     for (let b = a + 1; b < pts.length; b++) {
-      const dx = pts[a].x - pts[b].x, dy = pts[a].y - pts[b].y, d = Math.hypot(dx, dy);
-      if (d < 140) { cx.strokeStyle = `rgba(255,30,45,${.22 * (1 - d / 140)})`; cx.lineWidth = .6; cx.beginPath(); cx.moveTo(pts[a].x, pts[a].y); cx.lineTo(pts[b].x, pts[b].y); cx.stroke(); }
+      const dx = pts[a].x - pts[b].x, dy = pts[a].y - pts[b].y, d2 = dx * dx + dy * dy;
+      if (d2 < 19600) { const d = Math.sqrt(d2); cx.strokeStyle = `rgba(255,30,45,${.2 * (1 - d / 140)})`; cx.lineWidth = .6; cx.beginPath(); cx.moveTo(pts[a].x, pts[a].y); cx.lineTo(pts[b].x, pts[b].y); cx.stroke(); }
     }
-    const dm = Math.hypot(pts[a].x - mouse.x, pts[a].y - mouse.y);
-    if (dm < 170) { cx.strokeStyle = `rgba(255,70,80,${.5 * (1 - dm / 170)})`; cx.beginPath(); cx.moveTo(pts[a].x, pts[a].y); cx.lineTo(mouse.x, mouse.y); cx.stroke(); }
+    const dx = pts[a].x - mouse.x, dy = pts[a].y - mouse.y, dm2 = dx * dx + dy * dy;
+    if (dm2 < 28900) { const dm = Math.sqrt(dm2); cx.strokeStyle = `rgba(255,70,80,${.4 * (1 - dm / 170)})`; cx.beginPath(); cx.moveTo(pts[a].x, pts[a].y); cx.lineTo(mouse.x, mouse.y); cx.stroke(); }
   }
-  if (!reduce) requestAnimationFrame(frame);
+  raf = requestAnimationFrame(frame);
 }
-frame();
+size(); startCanvas();
 
 /* ---------- cursor ---------- */
 if (matchMedia('(pointer:fine)').matches) {
@@ -119,8 +132,14 @@ if (matchMedia('(pointer:fine)').matches) {
 }
 
 /* ---------- nav ---------- */
-$('#burger').onclick = () => $('#nav').classList.toggle('open');
-$$('#nav a').forEach(a => a.onclick = () => $('#nav').classList.remove('open'));
+const burger = $('#burger'), nav = $('#nav');
+burger.setAttribute('aria-expanded', 'false');
+burger.setAttribute('aria-controls', 'nav');
+function closeNav() { nav.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); }
+burger.onclick = () => { const open = nav.classList.toggle('open'); burger.setAttribute('aria-expanded', String(open)); };
+$$('#nav a').forEach(a => a.onclick = closeNav);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeNav(); });
+document.addEventListener('click', e => { if (nav.classList.contains('open') && !nav.contains(e.target) && !burger.contains(e.target)) closeNav(); });
 
 /* ---------- reveal, counters, meters ---------- */
 function count(el) {
@@ -308,6 +327,14 @@ if (!reduce) {
     }
   });
 }
+// compact back-to-top control; shown only after the visitor scrolls.
+const topButton = $('#toTop');
+if (topButton) {
+  const syncTopButton = () => topButton.classList.toggle('visible', scrollY > 520);
+  addEventListener('scroll', syncTopButton, { passive: true }); syncTopButton();
+  topButton.addEventListener('click', () => scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }));
+}
+
 // section headings: mark .sh as revealed (for the line draw)
 $$('.sh').forEach(h => { const o = new IntersectionObserver(es => { if (es[0].isIntersecting) { h.classList.add('in'); o.disconnect(); } }, { threshold: .5 }); o.observe(h); });
 

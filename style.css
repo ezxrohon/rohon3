@@ -284,3 +284,84 @@ nav a.on{color:var(--red);border-color:var(--line);background:rgba(255,30,45,.08
 .burst{position:fixed;width:5px;height:5px;background:var(--red);border-radius:50%;pointer-events:none;z-index:9998;box-shadow:0 0 8px var(--red);animation:burst .6s ease-out forwards}
 @keyframes burst{to{transform:translate(var(--x),var(--y)) scale(0);opacity:0}}
 @media(max-width:860px){.ecg{display:none}}
+
+
+/* ===== ROHON3 refinement pack: original red/black identity preserved ===== */
+:focus-visible{outline:2px solid var(--red2);outline-offset:4px;border-radius:2px}
+html{scroll-behavior:smooth;scroll-padding-top:82px}
+body{min-width:320px}
+header{padding-top:env(safe-area-inset-top)}
+section{scroll-margin-top:72px}
+.btn,.chip,.burger,.lk,.fab,.to-top{touch-action:manipulation}
+.card,.id-card,.icard,.panel,.term{isolation:isolate}
+.card{will-change:transform}
+.card:hover{transform:translateY(-5px);border-color:rgba(255,30,45,.65);box-shadow:0 14px 38px rgba(255,30,45,.13)}
+.chip:hover,.hint button:hover{border-color:var(--red);color:#fff;background:rgba(255,30,45,.12);box-shadow:0 0 16px rgba(255,30,45,.18)}
+.to-top{position:fixed;right:22px;bottom:82px;z-index:80;width:42px;height:42px;border:1px solid var(--red);background:rgba(8,0,2,.88);color:var(--red);font:700 1.25rem var(--mono);box-shadow:0 0 18px rgba(255,30,45,.2);opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .22s,transform .22s,visibility .22s;cursor:pointer}
+.to-top.visible{opacity:1;visibility:visible;transform:none}
+.to-top:hover{background:var(--red);color:#000;box-shadow:var(--glow)}
+/* Better touch layouts without changing the desktop composition. */
+@media(max-width:860px){
+  .wrap{padding-left:18px;padding-right:18px}
+  .hero{min-height:auto;padding-top:112px;padding-bottom:34px}
+  .hero-grid{gap:28px}
+  .id-top{gap:14px;padding:18px 16px 10px}
+  .kv{padding-left:16px;padding-right:16px}
+  .cta{gap:9px}
+  .btn{padding:12px 15px;font-size:.72rem}
+  section{padding:76px 0 24px}
+  .sh{margin-bottom:24px}
+  .grid{gap:16px}
+  .card{padding:18px}
+  .term{overflow:hidden}
+  #out{overflow-wrap:anywhere}
+  .inl{gap:7px;padding:10px}
+  .inl label{font-size:.68rem;white-space:nowrap}
+  .inl input{min-width:0;font-size:16px}
+  .links{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .to-top{right:14px;bottom:76px}
+}
+@media(max-width:520px){
+  body{font-size:14px}
+  .wrap{padding-left:15px;padding-right:15px}
+  header .wrap{height:56px}
+  nav{top:56px;padding:8px 16px max(12px,env(safe-area-inset-bottom))}
+  .logo{font-size:1.08rem}
+  .hero{padding-top:94px}
+  .hero-grid{grid-template-columns:minmax(0,1fr)}
+  h1{font-size:clamp(3rem,17vw,4.6rem)}
+  .kicker{font-size:.68rem;letter-spacing:.12em}
+  .lead{font-size:.86rem}
+  .cta .btn{flex:1 1 auto;justify-content:center}
+  .id-top{align-items:flex-start}
+  .av-wrap{width:88px;height:108px}
+  .kv>div{gap:10px;font-size:.72rem}
+  .kv>div span{min-width:76px}
+  .stats{gap:10px}
+  .stat{padding:13px 8px}
+  .stat b{font-size:1.7rem}
+  .stat span{font-size:.65rem}
+  .icard{padding:17px 14px}
+  .ic-rows div{font-size:.73rem;gap:8px}
+  .ic-rows span{min-width:70px}
+  .filters{gap:6px}
+  .chip{padding:7px 10px;font-size:.68rem}
+  .p-sum{padding:16px}
+  .prow{gap:9px;padding:12px}
+  .pst{margin-left:auto}
+  .links{grid-template-columns:1fr}
+  .lk{min-height:64px}
+  .hint{line-height:2.2}
+  #boot{padding:15px;min-height:205px;font-size:.72rem}
+  .gate-box .bar{font-size:.64rem}
+}
+@media(hover:none),(pointer:coarse){
+  .card:hover{transform:none;box-shadow:none}
+  .btn.solid,.stat b,.ic-top{animation:none}
+  .scan{opacity:.45}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .card{will-change:auto}
+  .to-top{transition:none}
+}
