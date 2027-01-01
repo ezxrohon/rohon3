@@ -1,0 +1,1 @@
+new MutationObserver(()=>{const b=document.querySelector("#tabs [aria-current]");if(b){const n=b.parentNode;n.scrollLeft+=b.getBoundingClientRect().left-n.getBoundingClientRect().left-(n.clientWidth-b.offsetWidth)/2}}).observe(document.getElementById("tabs"),{subtree:true,attributes:true,childList:true})
