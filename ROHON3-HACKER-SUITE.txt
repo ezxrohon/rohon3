@@ -1,0 +1,14 @@
+ROHON3 HACKER SUITE
+
+Built on the original ROHON3 red/black portfolio. Existing sections, profile content, assets and bot panel are retained.
+
+Added:
+- Boot sequence progress indicator on the existing intro gate
+- Existing interactive terminal expanded with repos, visitor, matrix commands and Tab completion
+- Visitor Badge page-view counter embed
+- Responsive styling for the visitor panel and terminal
+- Safer terminal input escaping
+
+Visitor count note: the badge is served by visitor-badge.laobi.icu and records page views according to that service. It is not a private analytics backend or a guaranteed unique visitor count. For a self-hosted, verified counter, connect a backend/database.
+
+Deploy: copy these files into the root of the existing rohon3 repository, review git diff, commit and push.

@@ -286,82 +286,35 @@ nav a.on{color:var(--red);border-color:var(--line);background:rgba(255,30,45,.08
 @media(max-width:860px){.ecg{display:none}}
 
 
-/* ===== ROHON3 refinement pack: original red/black identity preserved ===== */
-:focus-visible{outline:2px solid var(--red2);outline-offset:4px;border-radius:2px}
-html{scroll-behavior:smooth;scroll-padding-top:82px}
-body{min-width:320px}
-header{padding-top:env(safe-area-inset-top)}
-section{scroll-margin-top:72px}
-.btn,.chip,.burger,.lk,.fab,.to-top{touch-action:manipulation}
-.card,.id-card,.icard,.panel,.term{isolation:isolate}
-.card{will-change:transform}
-.card:hover{transform:translateY(-5px);border-color:rgba(255,30,45,.65);box-shadow:0 14px 38px rgba(255,30,45,.13)}
-.chip:hover,.hint button:hover{border-color:var(--red);color:#fff;background:rgba(255,30,45,.12);box-shadow:0 0 16px rgba(255,30,45,.18)}
-.to-top{position:fixed;right:22px;bottom:82px;z-index:80;width:42px;height:42px;border:1px solid var(--red);background:rgba(8,0,2,.88);color:var(--red);font:700 1.25rem var(--mono);box-shadow:0 0 18px rgba(255,30,45,.2);opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .22s,transform .22s,visibility .22s;cursor:pointer}
-.to-top.visible{opacity:1;visibility:visible;transform:none}
-.to-top:hover{background:var(--red);color:#000;box-shadow:var(--glow)}
-/* Better touch layouts without changing the desktop composition. */
-@media(max-width:860px){
-  .wrap{padding-left:18px;padding-right:18px}
-  .hero{min-height:auto;padding-top:112px;padding-bottom:34px}
-  .hero-grid{gap:28px}
-  .id-top{gap:14px;padding:18px 16px 10px}
-  .kv{padding-left:16px;padding-right:16px}
-  .cta{gap:9px}
-  .btn{padding:12px 15px;font-size:.72rem}
-  section{padding:76px 0 24px}
-  .sh{margin-bottom:24px}
-  .grid{gap:16px}
-  .card{padding:18px}
-  .term{overflow:hidden}
-  #out{overflow-wrap:anywhere}
-  .inl{gap:7px;padding:10px}
-  .inl label{font-size:.68rem;white-space:nowrap}
-  .inl input{min-width:0;font-size:16px}
-  .links{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .to-top{right:14px;bottom:76px}
-}
-@media(max-width:520px){
-  body{font-size:14px}
-  .wrap{padding-left:15px;padding-right:15px}
-  header .wrap{height:56px}
-  nav{top:56px;padding:8px 16px max(12px,env(safe-area-inset-bottom))}
-  .logo{font-size:1.08rem}
-  .hero{padding-top:94px}
-  .hero-grid{grid-template-columns:minmax(0,1fr)}
-  h1{font-size:clamp(3rem,17vw,4.6rem)}
-  .kicker{font-size:.68rem;letter-spacing:.12em}
-  .lead{font-size:.86rem}
-  .cta .btn{flex:1 1 auto;justify-content:center}
-  .id-top{align-items:flex-start}
-  .av-wrap{width:88px;height:108px}
-  .kv>div{gap:10px;font-size:.72rem}
-  .kv>div span{min-width:76px}
-  .stats{gap:10px}
-  .stat{padding:13px 8px}
-  .stat b{font-size:1.7rem}
-  .stat span{font-size:.65rem}
-  .icard{padding:17px 14px}
-  .ic-rows div{font-size:.73rem;gap:8px}
-  .ic-rows span{min-width:70px}
-  .filters{gap:6px}
-  .chip{padding:7px 10px;font-size:.68rem}
-  .p-sum{padding:16px}
-  .prow{gap:9px;padding:12px}
-  .pst{margin-left:auto}
-  .links{grid-template-columns:1fr}
-  .lk{min-height:64px}
-  .hint{line-height:2.2}
-  #boot{padding:15px;min-height:205px;font-size:.72rem}
-  .gate-box .bar{font-size:.64rem}
-}
-@media(hover:none),(pointer:coarse){
-  .card:hover{transform:none;box-shadow:none}
-  .btn.solid,.stat b,.ic-top{animation:none}
-  .scan{opacity:.45}
-}
-@media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .card{will-change:auto}
-  .to-top{transition:none}
-}
+/* ===== ROHON3 hacker-suite additions ===== */
+.boot-meta{display:flex;justify-content:space-between;padding:14px 20px 0;color:var(--muted);font-size:.68rem;letter-spacing:.14em}
+.boot-meta b{color:var(--red);font-weight:700}
+.boot-track{height:4px;margin:8px 20px 0;background:#26070b;overflow:hidden}
+.boot-track i{display:block;width:0;height:100%;background:linear-gradient(90deg,var(--deep),var(--red),#fff);box-shadow:0 0 12px var(--red);transition:width .18s}
+.visitor-panel{margin:18px auto 0;max-width:520px;padding:16px 18px;border:1px solid var(--line);background:var(--panel);display:flex;align-items:center;justify-content:space-between;gap:16px;box-shadow:0 0 24px rgba(255,30,45,.08)}
+.visitor-panel>div{display:grid;gap:3px}.visitor-label{font-size:.62rem;letter-spacing:.18em;color:var(--red)}.visitor-panel b{font:700 .92rem var(--head);letter-spacing:.08em;color:#fff}.visitor-panel small{font-size:.64rem;color:var(--muted)}.visitor-panel img{min-width:110px;max-width:150px;height:28px;object-fit:contain}
+.term{position:relative;overflow:hidden}.term:after{content:"LIVE SHELL // SIMULATED";position:absolute;top:46px;right:14px;font-size:.56rem;letter-spacing:.12em;color:rgba(255,30,45,.45);pointer-events:none}
+#out{scrollbar-width:thin;scrollbar-color:var(--deep) #080102}
+.inl:focus-within{background:rgba(255,30,45,.045);box-shadow:inset 0 1px var(--line)}
+.hint button{padding:4px 7px;border:1px solid transparent;border-radius:2px}.hint button:hover{border-color:var(--line);background:rgba(255,30,45,.08)}
+@media(max-width:560px){.visitor-panel{align-items:flex-start;flex-direction:column}.visitor-panel img{align-self:flex-start}.gate-box{max-width:100%}#boot{min-height:190px;font-size:.72rem;padding:16px}.inl{gap:6px;padding:12px 10px}.inl label{font-size:.68rem}#cmd{font-size:.78rem}}
+@media(prefers-reduced-motion:reduce){.boot-track i,.visitor-panel,.hint button{transition:none!important}}
+
+
+/* ===== live GitHub repository showcase ===== */
+.gh-toolbar{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:18px;padding:16px;border:1px solid var(--line);background:var(--panel)}
+.gh-toolbar>p,.gh-foot{font-size:.67rem;letter-spacing:.1em;color:var(--muted);margin:0}
+.gh-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.gh-actions input,.gh-actions select{min-width:0;max-width:100%;padding:10px 12px;color:#f5dadd;background:#080304;border:1px solid var(--line);border-radius:2px;font:inherit;font-size:.76rem;outline:none}
+.gh-actions input:focus,.gh-actions select:focus{border-color:var(--red);box-shadow:0 0 0 2px rgba(255,30,45,.12)}
+.gh-actions input{width:190px}.gh-actions select{width:145px}
+.gh-status{padding:12px 14px;margin-bottom:14px;border-left:2px solid var(--red);background:rgba(255,30,45,.055);color:var(--muted);font-size:.75rem}
+.gh-status.error{border-color:#ffb454;color:#ffb454}.gh-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px}
+.gh-card{min-width:0;display:flex;flex-direction:column;gap:12px;padding:18px;border:1px solid var(--line);background:var(--panel);position:relative;overflow:hidden;transition:transform .22s,border-color .22s,box-shadow .22s}
+.gh-card:hover{transform:translateY(-3px);border-color:var(--red);box-shadow:0 10px 28px rgba(255,30,45,.13)}
+.gh-card-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.gh-owner{font-size:.62rem;letter-spacing:.12em;color:var(--red)}
+.gh-card h3{font:700 1rem var(--head);overflow-wrap:anywhere;color:#fff;margin:0}.gh-card p{font-size:.78rem;line-height:1.6;color:#bd9297;margin:0;overflow-wrap:anywhere;min-height:3.8em}
+.gh-meta{display:flex;gap:13px;flex-wrap:wrap;color:var(--muted);font-size:.68rem}.gh-meta span{display:inline-flex;align-items:center;gap:5px}
+.gh-lang{width:7px;height:7px;border-radius:50%;background:var(--red);display:inline-block}.gh-link{margin-top:auto;color:#fff;text-decoration:none;font-size:.73rem;border-top:1px solid var(--line);padding-top:11px}.gh-link:hover{color:var(--red)}
+.gh-empty{grid-column:1/-1;padding:28px;text-align:center;color:var(--muted);border:1px dashed var(--line);font-size:.8rem}.gh-foot{margin-top:15px;letter-spacing:.02em;line-height:1.6}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:700px){.gh-toolbar{align-items:stretch;flex-direction:column}.gh-actions{display:grid;grid-template-columns:1fr 1fr}.gh-actions input{grid-column:1/-1;width:100%}.gh-actions select{width:100%}.gh-actions .chip{white-space:nowrap}.gh-card p{min-height:0}}

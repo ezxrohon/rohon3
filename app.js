@@ -5,6 +5,7 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- boot / gate ---------- */
 const boot = $('#boot'), enter = $('#enter'), gate = $('#gate');
+const bootBar = $('#bootBar'), bootPct = $('#bootPct');
 const lines = [
   ['$ ssh guest@roh4n.dev', ''],
   ['[ .. ] establishing secure connection', 'dim'],
@@ -17,7 +18,9 @@ const lines = [
 ];
 let li = 0;
 function bootLine() {
-  if (li >= lines.length) { enter.classList.add('show'); return; }
+  if (li >= lines.length) { if (bootBar) bootBar.style.width = '100%'; if (bootPct) bootPct.textContent = '100%'; enter.classList.add('show'); return; }
+  if (bootBar) bootBar.style.width = Math.round(li / lines.length * 100) + '%';
+  if (bootPct) bootPct.textContent = String(Math.round(li / lines.length * 100)).padStart(2, '0') + '%';
   const [t, c] = lines[li++];
   const d = document.createElement('div');
   if (c) d.className = c;
@@ -72,49 +75,36 @@ for (let i = 0; i < 26; i++) {
   s.style.opacity = Math.random() * .4 + .08;
   vl.appendChild(s);
 }
-const cv = $('#bg'), cx = cv.getContext('2d', { alpha: true });
-let W = 0, H = 0, pts = [], raf = 0, lastFrame = 0;
+const cv = $('#bg'), cx = cv.getContext('2d');
+let W, H, pts = [];
 const mouse = { x: -999, y: -999 };
-const compact = matchMedia('(max-width: 700px)').matches || matchMedia('(pointer: coarse)').matches;
-const lowMotion = reduce || matchMedia('(prefers-reduced-data: reduce)').matches;
 function size() {
-  const dpr = Math.min(devicePixelRatio || 1, compact ? 1 : 1.5);
-  W = innerWidth; H = innerHeight;
-  cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-  cv.style.width = W + 'px'; cv.style.height = H + 'px';
-  cx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  const n = lowMotion ? 0 : Math.min(compact ? 28 : 58, Math.floor(W * H / (compact ? 28000 : 21000)));
-  pts = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .32, vy: (Math.random() - .5) * .32, r: Math.random() * 1.2 + .45 }));
+  W = cv.width = innerWidth; H = cv.height = innerHeight;
+  const n = Math.min(90, Math.floor(W * H / 16000));
+  pts = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .4, vy: (Math.random() - .5) * .4, r: Math.random() * 1.4 + .5 }));
 }
-function stopCanvas() { if (raf) cancelAnimationFrame(raf); raf = 0; }
-function startCanvas() { if (!lowMotion && !document.hidden && !raf) raf = requestAnimationFrame(frame); }
-addEventListener('resize', () => { size(); stopCanvas(); startCanvas(); }, { passive: true });
-addEventListener('pointermove', e => { if (e.pointerType !== 'touch') { mouse.x = e.clientX; mouse.y = e.clientY; } }, { passive: true });
-document.addEventListener('visibilitychange', () => document.hidden ? stopCanvas() : startCanvas());
-function frame(now) {
-  raf = 0;
-  if (document.hidden || lowMotion) return;
-  // Cap background work to ~30fps; the page's foreground interactions remain smooth.
-  if (now - lastFrame < 32) { raf = requestAnimationFrame(frame); return; }
-  lastFrame = now;
+addEventListener('resize', size); size();
+addEventListener('pointermove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+function frame() {
   cx.clearRect(0, 0, W, H);
   for (const p of pts) {
     p.x += p.vx; p.y += p.vy;
     if (p.x < 0) p.x = W; else if (p.x > W) p.x = 0;
     if (p.y < 0) p.y = H; else if (p.y > H) p.y = 0;
-    cx.fillStyle = 'rgba(255,50,65,.7)'; cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 6.283); cx.fill();
+    cx.fillStyle = 'rgba(255,50,65,.7)';
+    cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 6.283); cx.fill();
   }
   for (let a = 0; a < pts.length; a++) {
     for (let b = a + 1; b < pts.length; b++) {
-      const dx = pts[a].x - pts[b].x, dy = pts[a].y - pts[b].y, d2 = dx * dx + dy * dy;
-      if (d2 < 19600) { const d = Math.sqrt(d2); cx.strokeStyle = `rgba(255,30,45,${.2 * (1 - d / 140)})`; cx.lineWidth = .6; cx.beginPath(); cx.moveTo(pts[a].x, pts[a].y); cx.lineTo(pts[b].x, pts[b].y); cx.stroke(); }
+      const dx = pts[a].x - pts[b].x, dy = pts[a].y - pts[b].y, d = Math.hypot(dx, dy);
+      if (d < 140) { cx.strokeStyle = `rgba(255,30,45,${.22 * (1 - d / 140)})`; cx.lineWidth = .6; cx.beginPath(); cx.moveTo(pts[a].x, pts[a].y); cx.lineTo(pts[b].x, pts[b].y); cx.stroke(); }
     }
-    const dx = pts[a].x - mouse.x, dy = pts[a].y - mouse.y, dm2 = dx * dx + dy * dy;
-    if (dm2 < 28900) { const dm = Math.sqrt(dm2); cx.strokeStyle = `rgba(255,70,80,${.4 * (1 - dm / 170)})`; cx.beginPath(); cx.moveTo(pts[a].x, pts[a].y); cx.lineTo(mouse.x, mouse.y); cx.stroke(); }
+    const dm = Math.hypot(pts[a].x - mouse.x, pts[a].y - mouse.y);
+    if (dm < 170) { cx.strokeStyle = `rgba(255,70,80,${.5 * (1 - dm / 170)})`; cx.beginPath(); cx.moveTo(pts[a].x, pts[a].y); cx.lineTo(mouse.x, mouse.y); cx.stroke(); }
   }
-  raf = requestAnimationFrame(frame);
+  if (!reduce) requestAnimationFrame(frame);
 }
-size(); startCanvas();
+frame();
 
 /* ---------- cursor ---------- */
 if (matchMedia('(pointer:fine)').matches) {
@@ -132,14 +122,8 @@ if (matchMedia('(pointer:fine)').matches) {
 }
 
 /* ---------- nav ---------- */
-const burger = $('#burger'), nav = $('#nav');
-burger.setAttribute('aria-expanded', 'false');
-burger.setAttribute('aria-controls', 'nav');
-function closeNav() { nav.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); }
-burger.onclick = () => { const open = nav.classList.toggle('open'); burger.setAttribute('aria-expanded', String(open)); };
-$$('#nav a').forEach(a => a.onclick = closeNav);
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeNav(); });
-document.addEventListener('click', e => { if (nav.classList.contains('open') && !nav.contains(e.target) && !burger.contains(e.target)) closeNav(); });
+$('#burger').onclick = () => $('#nav').classList.toggle('open');
+$$('#nav a').forEach(a => a.onclick = () => $('#nav').classList.remove('open'));
 
 /* ---------- reveal, counters, meters ---------- */
 function count(el) {
@@ -177,13 +161,16 @@ const out = $('#out'), inp = $('#cmd');
 const hist = []; let hp = 0;
 function print(html) { out.insertAdjacentHTML('beforeend', html + '\n'); out.scrollTop = out.scrollHeight; }
 const C = {
-  help: () => `<span class="c">commands</span>\n  whoami     who am i\n  projects   list everything I build\n  skills     my stack\n  contact    how to reach me\n  social     all links\n  date       current time\n  sudo hack  try it\n  clear      wipe the screen`,
+  help: () => `<span class="c">commands</span>\n  whoami     identity and role\n  projects   portfolio project list\n  repos      open GitHub repositories\n  skills     technology stack\n  contact    contact links\n  social     social profiles\n  visitor    visitor counter info\n  matrix     visual matrix simulation\n  date       current time\n  sudo hack  harmless fake access animation\n  clear      clear terminal`,
   whoami: () => `<span class="c">ROH4N</span> // coder · Telegram bot builder\nfounder of Apex Network\nlives in Python, ships on free tiers, never stops learning.`,
   projects: () => `<span class="c">~/projects</span>\n  runak-userbot   telethon userbot, 60+ plugins\n  runak-bot       group management + games\n  runak-music     web music player, 50+ sources\n  elina / roxy / ruhi   music bots\n  sneha-ai        Hinglish Groq chatbot\n  stranger-chaos  anonymous chat bot\n  nexora-ai       my own AI assistant\n  runaksta        Instagram alternative\n  runakrc         Unity racing game\n<span class="m">scroll up to ./projects for the full cards</span>`,
   skills: () => `<span class="c">stack</span>\n  python, telethon, pyrogram, aiogram\n  node, firebase, vercel, render\n  unity c#, three.js, github actions\n  llm apis (groq & more)`,
   contact: () => `<span class="c">reach me</span>\n  telegram  <a href="https://t.me/Xz_roh4n" target="_blank">@Xz_roh4n</a> / <a href="https://t.me/rohon_x04" target="_blank">@rohon_x04</a>\n  channel   <a href="https://t.me/apex2network" target="_blank">Apex Network</a>`,
   social: () => `  <a href="https://github.com/ezxrohon" target="_blank">github/ezxrohon</a>\n  <a href="https://github.com/rohon-x04" target="_blank">github/rohon-x04</a>\n  <a href="https://youtube.com/@rohon_zc" target="_blank">youtube/@rohon_zc</a>\n  <a href="https://www.instagram.com/rohon_x4_" target="_blank">instagram/@rohon_x4_</a>\n  <a href="https://www.instagram.com/roh4n_editz" target="_blank">instagram/@roh4n_editz</a>`,
   date: () => new Date().toString(),
+  repos: () => `GitHub accounts\n  <a href="https://github.com/rohon-x04?tab=repositories" target="_blank" rel="noopener">github.com/rohon-x04</a>\n  <a href="https://github.com/ezxrohon?tab=repositories" target="_blank" rel="noopener">github.com/ezxrohon</a>`,
+  visitor: () => `Visitor counter is supplied by Visitor Badge.\nThe displayed figure is a page-view count, not a verified unique-person count.`,
+  matrix: () => `MATRIX SIMULATION\n${Array.from({length:5},()=>Array.from({length:24},()=>Math.random()>.5?'1':'0').join('')).join('\n')}\n<span class="m">visual effect only — no system access is performed</span>`,
   ls: () => 'runak-userbot  runak-bot  runak-music  nexora-ai  runaksta  runakrc  ...',
   clear: () => { out.innerHTML = ''; return null; },
 };
@@ -194,7 +181,8 @@ function hack() {
 }
 function run(raw) {
   const q = raw.trim(); if (!q) return;
-  print(`<span class="c">guest@roh4n:~$</span> ${q.replace(/</g, '&lt;')}`);
+  const safeQ = q.replace(/[&<>\"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[ch]));
+  print(`<span class="c">guest@roh4n:~$</span> ${safeQ}`);
   hist.push(q); hp = hist.length;
   const k = q.toLowerCase();
   let r;
@@ -202,7 +190,7 @@ function run(raw) {
   else if (k.startsWith('sudo')) r = 'guest is not in the sudoers file. This incident will be reported.';
   else if (C[k]) r = C[k]();
   else if (k === 'rm -rf /') r = 'nice try.';
-  else r = `command not found: ${q.replace(/</g, '&lt;')}  (type <span class="c">help</span>)`;
+  else r = `command not found: ${safeQ}  (type <span class="c">help</span>)`;
   if (r) print(r);
 }
 print('<span class="c">ROH4N-OS v1.0</span>  type <span class="c">help</span> to begin.');
@@ -210,6 +198,7 @@ inp.addEventListener('keydown', e => {
   if (e.key === 'Enter') { run(inp.value); inp.value = ''; }
   else if (e.key === 'ArrowUp') { if (hp > 0) inp.value = hist[--hp]; e.preventDefault(); }
   else if (e.key === 'ArrowDown') { inp.value = hp < hist.length - 1 ? hist[++hp] : (hp = hist.length, ''); e.preventDefault(); }
+  else if (e.key === 'Tab') { e.preventDefault(); const cmds = ['help','whoami','projects','repos','skills','contact','social','visitor','matrix','date','sudo hack','clear']; const match = cmds.find(x => x.startsWith(inp.value.toLowerCase())); if (match) inp.value = match; }
 });
 $$('[data-run]').forEach(b => b.onclick = () => run(b.dataset.run));
 /* ---------- bot panel ---------- */
@@ -264,6 +253,91 @@ async function checkPings() {
 }
 $('#pRef').onclick = () => { BOTS.forEach(b => { if (b.ping) b.live = 'check'; }); renderPanel(); checkPings(); };
 loadBots(); setInterval(() => BOTS.some(b => b.ping) && checkPings(), 60000);
+
+
+
+/* ---------- live GitHub showcase: public repos from both accounts ---------- */
+const ghGrid = $('#ghGrid'), ghStatus = $('#ghStatus'), ghSearch = $('#ghSearch'), ghOwner = $('#ghOwner');
+const GH_USERS = ['rohon-x04', 'ezxrohon'];
+let GH_REPOS = [];
+const GH_CACHE_KEY = 'roh4n_public_repos_v1';
+const GH_CACHE_TTL = 10 * 60 * 1000;
+function ghStatusText(message, error = false) {
+  ghStatus.textContent = message;
+  ghStatus.classList.toggle('error', error);
+}
+function ghCard(repo) {
+  const card = el('article', 'gh-card');
+  const top = el('div', 'gh-card-top');
+  top.appendChild(el('span', 'gh-owner', repo.owner.login.toUpperCase()));
+  top.appendChild(el('span', 'st', repo.private ? 'PRIVATE' : 'PUBLIC'));
+  const title = el('h3', '', repo.name);
+  const desc = el('p', '', repo.description || 'No repository description provided.');
+  const meta = el('div', 'gh-meta');
+  const stars = el('span', '', '★ ' + repo.stargazers_count);
+  const forks = el('span', '', '⑂ ' + repo.forks_count);
+  const lang = el('span');
+  const dot = el('i', 'gh-lang');
+  lang.append(dot, document.createTextNode(repo.language || 'Other'));
+  meta.append(stars, forks, lang);
+  const link = el('a', 'gh-link', 'OPEN REPOSITORY ↗');
+  link.href = repo.html_url; link.target = '_blank'; link.rel = 'noopener noreferrer';
+  card.append(top, title, desc, meta, link);
+  return card;
+}
+function renderGitHub() {
+  if (!ghGrid) return;
+  const owner = ghOwner.value;
+  const term = ghSearch.value.trim().toLowerCase();
+  const filtered = GH_REPOS.filter(r => (owner === 'all' || r.owner.login.toLowerCase() === owner) &&
+    (r.name.toLowerCase().includes(term) || (r.description || '').toLowerCase().includes(term) || (r.language || '').toLowerCase().includes(term)));
+  ghGrid.textContent = '';
+  if (!filtered.length) { ghGrid.appendChild(el('div', 'gh-empty', GH_REPOS.length ? 'No repositories match this search.' : 'No public repositories were returned.')); return; }
+  const frag = document.createDocumentFragment();
+  filtered.forEach(r => frag.appendChild(ghCard(r)));
+  ghGrid.appendChild(frag);
+  ghStatusText(`${filtered.length} public repositories shown · ${new Set(GH_REPOS.map(r => r.owner.login)).size} GitHub accounts · sorted by recent update`);
+}
+async function fetchGitHubRepos(force = false) {
+  if (!ghGrid) return;
+  if (!force) {
+    try {
+      const cached = JSON.parse(localStorage.getItem(GH_CACHE_KEY) || 'null');
+      if (cached && Date.now() - cached.savedAt < GH_CACHE_TTL && Array.isArray(cached.repos)) {
+        GH_REPOS = cached.repos; renderGitHub(); return;
+      }
+    } catch { /* ignore invalid browser cache */ }
+  }
+  ghStatusText('Fetching public repositories from GitHub…');
+  ghGrid.textContent = '';
+  try {
+    const results = await Promise.all(GH_USERS.map(async user => {
+      const response = await fetch(`https://api.github.com/users/${encodeURIComponent(user)}/repos?type=public&sort=updated&per_page=100`, {
+        headers: { Accept: 'application/vnd.github+json' }, cache: 'no-store'
+      });
+      if (!response.ok) throw new Error(`${user}: GitHub API returned ${response.status}`);
+      const data = await response.json();
+      if (!Array.isArray(data)) throw new Error(`${user}: unexpected GitHub API response`);
+      return data.map(r => ({
+        id: r.id, name: r.name, description: r.description, html_url: r.html_url,
+        stargazers_count: r.stargazers_count, forks_count: r.forks_count,
+        language: r.language, updated_at: r.updated_at, owner: { login: r.owner.login }, private: r.private
+      }));
+    }));
+    GH_REPOS = results.flat().sort((a, b) => new Date(b.updated_at) - new Date(a.updated_at));
+    localStorage.setItem(GH_CACHE_KEY, JSON.stringify({ savedAt: Date.now(), repos: GH_REPOS }));
+    renderGitHub();
+  } catch (err) {
+    ghStatusText('Could not reach GitHub right now. Check your connection or try refresh. Existing project cards are unchanged.', true);
+    ghGrid.appendChild(el('div', 'gh-empty', err.message || 'GitHub API unavailable.'));
+  }
+}
+if (ghGrid) {
+  ghSearch.addEventListener('input', renderGitHub);
+  ghOwner.addEventListener('change', renderGitHub);
+  $('#ghRefresh').addEventListener('click', () => fetchGitHubRepos(true));
+  fetchGitHubRepos();
+}
 
 /* ---------- intro card copy ---------- */
 $('#icCopy').onclick = async () => {
@@ -327,14 +401,6 @@ if (!reduce) {
     }
   });
 }
-// compact back-to-top control; shown only after the visitor scrolls.
-const topButton = $('#toTop');
-if (topButton) {
-  const syncTopButton = () => topButton.classList.toggle('visible', scrollY > 520);
-  addEventListener('scroll', syncTopButton, { passive: true }); syncTopButton();
-  topButton.addEventListener('click', () => scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }));
-}
-
 // section headings: mark .sh as revealed (for the line draw)
 $$('.sh').forEach(h => { const o = new IntersectionObserver(es => { if (es[0].isIntersecting) { h.classList.add('in'); o.disconnect(); } }, { threshold: .5 }); o.observe(h); });
 

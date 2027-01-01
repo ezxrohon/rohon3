@@ -25,6 +25,8 @@
 <div id="gate">
   <div class="gate-box">
     <div class="bar"><i></i><i></i><i></i><b>root@roh4n:~</b></div>
+    <div class="boot-meta"><span>SECURE BOOT SEQUENCE</span><b id="bootPct">00%</b></div>
+    <div class="boot-track"><i id="bootBar"></i></div>
     <div id="boot"></div>
     <button class="enter" id="enter">[ ENTER SYSTEM ]</button>
   </div>
@@ -33,10 +35,11 @@
 <header>
   <div class="wrap">
     <a href="#home" class="logo">ROH<b>4</b>N<span style="color:var(--red)">_</span></a>
-    <button class="burger" id="burger" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav">≡</button>
+    <button class="burger" id="burger" aria-label="menu">≡</button>
     <nav id="nav">
       <a href="#home">home</a>
       <a href="#projects">projects</a>
+      <a href="#github">github repos</a>
       <a href="#panel">bot panel</a>
       <a href="#skills">skills</a>
       <a href="#terminal">terminal</a>
@@ -90,6 +93,10 @@
       <div class="stat"><b data-n="60" data-s="+">0</b><span>userbot plugins</span></div>
       <div class="stat"><b data-n="50" data-s="+">0</b><span>music sources</span></div>
       <div class="stat"><b data-n="538">0</b><span>network members</span></div>
+    </div>
+    <div class="visitor-panel reveal" aria-live="polite">
+      <div><span class="visitor-label">NETWORK TRAFFIC</span><b>LIVE VISITOR COUNTER</b><small>Page views recorded by an external counter service</small></div>
+      <img id="visitorCount" src="https://visitor-badge.laobi.icu/badge?page_id=rohon-x04.rohon3&amp;left_color=111111&amp;right_color=ff1e2d" alt="Live visitor count" loading="lazy" referrerpolicy="no-referrer">
     </div>
   </div>
 </section>
@@ -267,23 +274,42 @@
   </div>
 </section>
 
+<!-- ===== LIVE GITHUB SHOWCASE ===== -->
+<section id="github">
+  <div class="wrap">
+    <div class="sh reveal"><span class="n">04</span><h2>GitHub Repositories</h2></div>
+    <div class="gh-toolbar reveal">
+      <p>PUBLIC PROJECTS // AUTO-SYNCED FROM BOTH ACCOUNTS</p>
+      <div class="gh-actions">
+        <label class="sr-only" for="ghSearch">Search repositories</label>
+        <input id="ghSearch" type="search" placeholder="search repositories…" autocomplete="off">
+        <select id="ghOwner" aria-label="Filter by GitHub account"><option value="all">both accounts</option><option value="rohon-x04">rohon-x04</option><option value="ezxrohon">ezxrohon</option></select>
+        <button class="chip" id="ghRefresh" type="button">↻ refresh</button>
+      </div>
+    </div>
+    <div class="gh-status reveal" id="ghStatus" role="status" aria-live="polite">Connecting to GitHub API…</div>
+    <div class="gh-grid" id="ghGrid" aria-live="polite"></div>
+    <p class="gh-foot">Only public repositories are shown. Repository data is provided by the GitHub public API and cached in this browser for 10 minutes.</p>
+  </div>
+</section>
+
 <!-- ===== TERMINAL ===== -->
 <section id="terminal">
   <div class="wrap">
-    <div class="sh reveal"><span class="n">04</span><h2>Terminal</h2></div>
+    <div class="sh reveal"><span class="n">05</span><h2>Terminal</h2></div>
     <div class="term reveal">
       <div class="bar"><i></i><i></i><i></i><b>guest@roh4n:~</b></div>
       <div id="out"></div>
       <div class="inl"><label>guest@roh4n:~$</label><input id="cmd" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="type a command…"></div>
     </div>
-    <div class="hint reveal">try: <button data-run="help">help</button><button data-run="whoami">whoami</button><button data-run="projects">projects</button><button data-run="skills">skills</button><button data-run="contact">contact</button><button data-run="sudo hack">sudo hack</button></div>
+    <div class="hint reveal">try: <button data-run="help">help</button><button data-run="whoami">whoami</button><button data-run="projects">projects</button><button data-run="skills">skills</button><button data-run="contact">contact</button><button data-run="sudo hack">sudo hack</button><button data-run="repos">repos</button><button data-run="visitor">visitor</button><button data-run="matrix">matrix</button></div>
   </div>
 </section>
 
 <!-- ===== CONTACT ===== -->
 <section id="contact">
   <div class="wrap">
-    <div class="sh reveal"><span class="n">05</span><h2>Contact</h2></div>
+    <div class="sh reveal"><span class="n">06</span><h2>Contact</h2></div>
     <div class="links reveal">
       <a class="lk" href="https://t.me/Xz_roh4n" target="_blank" rel="noopener"><i class="fa-brands fa-telegram"></i><div><small>telegram</small><b>@Xz_roh4n</b></div></a>
       <a class="lk" href="https://t.me/rohon_x04" target="_blank" rel="noopener"><i class="fa-brands fa-telegram"></i><div><small>telegram (alt)</small><b>@rohon_x04</b></div></a>
@@ -303,10 +329,11 @@
   <div class="wrap">© 2026 <b>ROH4N</b> // Apex Network · built with <span style="color:var(--red)">♥</span> and too much caffeine</div>
 </footer>
 
-<button class="to-top" id="toTop" type="button" aria-label="Back to top">↑</button>
-<button class="fab" id="snd" title="toggle sound" aria-label="Toggle background audio"><i class="fa-solid fa-volume-xmark"></i></button>
+<button class="fab" id="snd" title="toggle sound"><i class="fa-solid fa-volume-xmark"></i></button>
 <audio id="bgm" loop preload="none"><source src="https://files.catbox.moe/iw77sd.mp3" type="audio/mpeg"></audio>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="analytics.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
