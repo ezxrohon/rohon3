@@ -1,0 +1,13 @@
+{
+  "_help": "Edit this file on GitHub to change the panel. status: online | offline | maintenance. Optional \"ping\": a public URL of the bot's host (Render/Vercel); if set, the site checks it live and overrides status.",
+  "bots": [
+    { "id": "runak-userbot", "name": "Runak Userbot", "type": "userbot", "handle": "@Runak_userbot", "link": "https://t.me/Runak_userbot", "status": "online", "note": "Telethon · 60+ plugins" },
+    { "id": "runak-bot", "name": "Runak Bot", "type": "group bot", "handle": "@Im_runakbot", "link": "https://t.me/Im_runakbot", "status": "online", "note": "moderation · games · captcha" },
+    { "id": "elina", "name": "Elina X Music", "type": "music bot", "handle": "@ELINAMUSICBOT", "link": "https://t.me/ELINAMUSICBOT", "status": "online", "note": "voice-chat music" },
+    { "id": "roxy", "name": "Roxy X Music", "type": "music bot", "handle": "", "link": "", "status": "online", "note": "voice-chat music" },
+    { "id": "ruhi", "name": "Ruhi X Music", "type": "music bot", "handle": "", "link": "", "status": "online", "note": "voice-chat music" },
+    { "id": "sneha", "name": "Sneha AI", "type": "ai chatbot", "handle": "", "link": "", "status": "online", "note": "Groq · Hinglish" },
+    { "id": "stranger", "name": "Stranger Chaos", "type": "chat bot", "handle": "", "link": "", "status": "online", "note": "anonymous chat" },
+    { "id": "runakhost", "name": "Runakhost", "type": "host bot", "handle": "@runak_fhbot", "link": "https://t.me/runak_fhbot", "status": "online", "note": "free deploy" }
+  ]
+}

@@ -1,1 +1,0 @@
-new MutationObserver(()=>document.querySelectorAll('#body .icons span:not(:has(small))').forEach(e=>{const i=e.firstElementChild,n=i&&(i.getAttribute('alt')||i.getAttribute('aria-label'));if(n){const t=document.createElement('small');t.textContent=n;e.appendChild(t)}})).observe(document.getElementById('body'),{childList:true,subtree:true})
